@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/setup_complete_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/welcome_page_background"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:padding="@dimen/_6sdp"
+    tools:context=".ui.setupscreen.fragment.SetupCompleteFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_welcome_panel"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/_10sdp"
+        android:paddingTop="@dimen/_8sdp"
+        android:paddingEnd="@dimen/_10sdp"
+        android:paddingBottom="@dimen/_8sdp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/back_button"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:background="@drawable/bg_language_back_button"
+                android:contentDescription="@string/back_to_working_hours"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/ic_language_back"
+                android:tint="@color/welcome_heading" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/setup_complete_step_count"
+                android:textColor="@color/splash_teal"
+                android:textSize="@dimen/_8ssp"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:background="@drawable/bg_welcome_brand_icon">
+
+                <ImageView
+                    android:layout_width="@dimen/_23sdp"
+                    android:layout_height="@dimen/_23sdp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/splash_logo_description"
+                    android:src="@drawable/app_logo" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_4sdp"
+            android:layout_marginTop="@dimen/_7sdp"
+            android:orientation="horizontal">
+
+            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="@dimen/_3sdp" android:layout_weight="1" android:background="@drawable/bg_setup_progress_active" />
+            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="@dimen/_3sdp" android:layout_weight="1" android:background="@drawable/bg_setup_progress_active" />
+            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="@dimen/_3sdp" android:layout_weight="1" android:background="@drawable/bg_setup_progress_active" />
+            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/bg_setup_progress_active" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="@dimen/_78sdp"
+            android:layout_height="@dimen/_78sdp"
+            android:layout_marginTop="@dimen/_38sdp"
+            android:background="@drawable/bg_setup_success_circle">
+
+            <ImageView
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/setup_success_description"
+                android:src="@drawable/ic_setup_success" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:gravity="center"
+            android:text="@string/setup_complete_title"
+            android:textColor="@color/welcome_heading"
+            android:textSize="@dimen/_14ssp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:gravity="center"
+            android:text="@string/setup_complete_subtitle"
+            android:textColor="@color/welcome_secondary_text"
+            android:textSize="@dimen/_8ssp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_34sdp"
+            android:background="@drawable/bg_welcome_feature_card"
+            android:orientation="vertical"
+            android:padding="@dimen/_10sdp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/shop_summary_title"
+                android:textColor="@color/welcome_heading"
+                android:textSize="@dimen/_9ssp"
+                android:textStyle="bold" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/summary_shop_name" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_7ssp" />
+                    <TextView android:id="@+id/shop_name_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_8ssp" android:textStyle="bold" tools:text="Noor Tailors" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/summary_owner" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_7ssp" />
+                    <TextView android:id="@+id/owner_name_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_8ssp" android:textStyle="bold" tools:text="Muhammad Ahmed" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/summary_working_hours" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_7ssp" />
+                    <TextView android:id="@+id/working_hours_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_8ssp" android:textStyle="bold" tools:text="9 AM – 6 PM" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/summary_daily_capacity" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_7ssp" />
+                    <TextView android:id="@+id/daily_capacity_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_8ssp" android:textStyle="bold" tools:text="8 Hours" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/summary_weekly_holiday" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_7ssp" />
+                    <TextView android:id="@+id/weekly_holiday_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_8ssp" android:textStyle="bold" tools:text="Sunday" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/summary_weekly_capacity" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_7ssp" />
+                    <TextView android:id="@+id/weekly_capacity_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_8ssp" android:textStyle="bold" tools:text="48 Hours" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/summary_currency" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_7ssp" />
+                    <TextView android:id="@+id/currency_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_8ssp" android:textStyle="bold" tools:text="PKR" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/summary_measurement_unit" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_7ssp" />
+                    <TextView android:id="@+id/measurement_unit_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_8ssp" android:textStyle="bold" tools:text="Inches" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/dashboard_button"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:fontFamily="@font/inter_variable"
+            android:text="@string/go_to_dashboard"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_9ssp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/splash_teal"
+            app:cornerRadius="@dimen/_10sdp"
+            app:icon="@drawable/ic_welcome_arrow"
+            app:iconGravity="textEnd"
+            app:iconPadding="@dimen/_5sdp"
+            app:iconSize="@dimen/_14sdp"
+            app:iconTint="@color/white" />
+
+        <TextView
+            android:id="@+id/review_settings_button"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_32sdp"
+            android:gravity="center"
+            android:text="@string/review_shop_settings"
+            android:textColor="@color/splash_teal"
+            android:textSize="@dimen/_8ssp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:text="@string/setup_data_local_note"
+            android:textColor="@color/welcome_secondary_text"
+            android:textSize="@dimen/_7ssp" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

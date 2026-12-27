@@ -1,0 +1,23 @@
+{
+  "schema": "silaislot.setup-backup",
+  "version": 1,
+  "setup": {
+    "shopName": "Example Tailor",
+    "ownerName": "Ayesha Khan",
+    "phoneCountryCode": "+92",
+    "phoneNumber": "300 1234567",
+    "address": "",
+    "languageCode": "en",
+    "currencyCode": "PKR",
+    "measurementUnit": "inches",
+    "timeZone": "Asia/Karachi",
+    "workingHours": [
+      {
+        "day": "MONDAY",
+        "enabled": true,
+        "opensAt": "09:00",
+        "closesAt": "18:00"
+      }
+    ]
+  }
+}

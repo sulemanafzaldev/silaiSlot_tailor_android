@@ -3,4 +3,27 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="splash_teal">#006457</color>
+    <color name="splash_progress_track">#668FDECD</color>
+    <color name="welcome_page_background">#F3F6F4</color>
+    <color name="welcome_panel_background">#FBFAF7</color>
+    <color name="welcome_card_background">#FFFFFFFF</color>
+    <color name="welcome_border">#E4EAE7</color>
+    <color name="welcome_heading">#15231F</color>
+    <color name="welcome_secondary_text">#56645F</color>
+    <color name="feature_orders_background">#E4F3EF</color>
+    <color name="feature_orders_icon">#007466</color>
+    <color name="feature_measurements_background">#EAF4E9</color>
+    <color name="feature_measurements_icon">#168047</color>
+    <color name="feature_delivery_background">#E8F1FF</color>
+    <color name="feature_delivery_icon">#1468C7</color>
+    <color name="feature_payments_background">#FFF2DE</color>
+    <color name="feature_payments_icon">#A85A00</color>
+    <color name="language_selected_background">#E0F3EE</color>
+    <color name="language_selected_border">#007466</color>
+    <color name="language_unselected_border">#E4EAE7</color>
+    <color name="language_icon_background">#E4F3EF</color>
+    <color name="language_icon_tint">#007466</color>
+    <color name="setup_input_background">#F8F8F5</color>
+    <color name="setup_input_border">#E7E9E5</color>
+    <color name="measurement_selector_background">#F0F2EF</color>
 </resources>

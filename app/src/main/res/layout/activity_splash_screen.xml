@@ -7,11 +7,31 @@
     android:background="@color/splash_teal"
     tools:context=".ui.SplashScreen">
 
-    <ImageView
-        android:layout_width="@dimen/_64sdp"
-        android:layout_height="@dimen/_64sdp"
+    <LinearLayout
         android:layout_gravity="center"
-        android:contentDescription="@string/splash_logo_description"
-        android:src="@drawable/app_logo" />
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="@dimen/_64sdp"
+            android:layout_height="@dimen/_64sdp"
+            android:contentDescription="@string/splash_logo_description"
+            android:src="@drawable/app_logo" />
+
+        <ProgressBar
+            android:id="@+id/splash_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="@dimen/_4sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:contentDescription="@string/splash_loading_description"
+            android:indeterminate="false"
+            android:max="100"
+            android:progress="0"
+            android:progressBackgroundTint="@color/splash_progress_track"
+            android:progressTint="@color/white" />
+    </LinearLayout>
 
 </FrameLayout>

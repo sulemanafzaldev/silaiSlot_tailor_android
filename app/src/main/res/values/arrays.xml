@@ -1,0 +1,17 @@
+<resources>
+    <string-array name="setup_currencies">
+        <item>PKR - Pakistani Rupee</item>
+        <item>INR - Indian Rupee</item>
+        <item>USD - US Dollar</item>
+        <item>AED - UAE Dirham</item>
+        <item>GBP - British Pound</item>
+    </string-array>
+    <string-array name="setup_time_zones">
+        <item>Asia/Karachi (PKT, UTC+5)</item>
+        <item>Asia/Kolkata (IST, UTC+5:30)</item>
+        <item>Asia/Dubai (GST, UTC+4)</item>
+        <item>Europe/London (UTC)</item>
+        <item>America/New_York (ET)</item>
+        <item>UTC</item>
+    </string-array>
+</resources>
