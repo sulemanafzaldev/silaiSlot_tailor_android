@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.SilaiSlotTailor.Splash" parent="Theme.SilaiSlotTailor">
+        <item name="android:windowBackground">@color/splash_teal</item>
+        <item name="android:statusBarColor">@color/splash_teal</item>
+        <item name="android:navigationBarColor">@color/splash_teal</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_teal</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/app_logo</item>
+    </style>
+</resources>
