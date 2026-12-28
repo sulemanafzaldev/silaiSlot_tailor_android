@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/welcome_page_background"
+    android:fillViewport="true"
+    android:padding="@dimen/_10sdp"
+    tools:context=".ui.main.DashboardSectionFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="@dimen/_76sdp"
+            android:layout_height="@dimen/_76sdp"
+            android:layout_marginTop="@dimen/_42sdp"
+            android:background="@drawable/bg_language_illustration">
+            <ImageView
+                android:id="@+id/section_icon"
+                android:layout_width="@dimen/_36sdp"
+                android:layout_height="@dimen/_36sdp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:tint="@color/splash_teal"
+                tools:src="@drawable/ic_dashboard_orders" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/section_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:gravity="center"
+            android:textColor="@color/welcome_heading"
+            android:textSize="@dimen/_15ssp"
+            android:textStyle="bold"
+            tools:text="Orders" />
+
+        <TextView
+            android:id="@+id/section_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:gravity="center"
+            android:textColor="@color/welcome_secondary_text"
+            android:textSize="@dimen/_8ssp"
+            tools:text="Track each order from measurement to delivery." />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_26sdp"
+            android:background="@drawable/bg_welcome_feature_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="@dimen/_16sdp">
+
+            <TextView
+                android:id="@+id/empty_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/welcome_heading"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold"
+                tools:text="Your orders will appear here" />
+
+            <TextView
+                android:id="@+id/empty_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:gravity="center"
+                android:textColor="@color/welcome_secondary_text"
+                android:textSize="@dimen/_8ssp"
+                tools:text="Add an order to start tracking its stitching progress and delivery date." />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

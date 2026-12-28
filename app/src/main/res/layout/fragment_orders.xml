@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/orders_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/welcome_page_background"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingStart="@dimen/_8sdp"
+    android:paddingTop="@dimen/_7sdp"
+    android:paddingEnd="@dimen/_8sdp"
+    android:paddingBottom="@dimen/_7sdp"
+    tools:context=".ui.main.OrdersFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_31sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/dashboard_orders_title" android:textColor="@color/welcome_heading" android:textSize="@dimen/_12ssp" android:textStyle="bold" />
+            <ImageButton android:id="@+id/filter_button" android:layout_width="@dimen/_29sdp" android:layout_height="@dimen/_29sdp" android:layout_marginEnd="@dimen/_4sdp" android:background="@drawable/bg_language_back_button" android:contentDescription="@string/filter_orders" android:padding="@dimen/_7sdp" android:src="@drawable/ic_order_filter" android:tint="@color/welcome_heading" />
+            <ImageButton android:id="@+id/sort_button" android:layout_width="@dimen/_29sdp" android:layout_height="@dimen/_29sdp" android:background="@drawable/bg_language_back_button" android:contentDescription="@string/sort_orders" android:padding="@dimen/_7sdp" android:src="@drawable/ic_order_sort" android:tint="@color/welcome_heading" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:background="@drawable/bg_welcome_feature_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_8sdp"
+            android:paddingEnd="@dimen/_6sdp">
+            <ImageView android:layout_width="@dimen/_14sdp" android:layout_height="@dimen/_14sdp" android:contentDescription="@null" android:src="@drawable/ic_order_search" android:tint="@color/welcome_secondary_text" />
+            <EditText
+                android:id="@+id/search_input"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:hint="@string/orders_search_hint"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/welcome_heading"
+                android:textColorHint="@color/welcome_secondary_text"
+                android:textSize="@dimen/_7ssp" />
+            <TextView android:id="@+id/clear_search_button" android:layout_width="@dimen/_18sdp" android:layout_height="@dimen/_24sdp" android:clickable="true" android:contentDescription="@string/clear_search" android:focusable="true" android:gravity="center" android:text="×" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_12ssp" android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/status_filters"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_28sdp"
+            android:layout_marginTop="@dimen/_7sdp"
+            android:orientation="horizontal">
+            <TextView android:id="@+id/filter_all" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="@dimen/_3sdp" android:layout_weight="1.25" android:background="@drawable/bg_measurement_selected" android:clickable="true" android:focusable="true" android:gravity="center" android:text="@string/all_orders_filter" android:textColor="@color/white" android:textSize="@dimen/_6ssp" android:textStyle="bold" />
+            <TextView android:id="@+id/filter_pending" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="@dimen/_1sdp" android:layout_marginEnd="@dimen/_2sdp" android:layout_weight="1" android:background="@drawable/bg_measurement_unselected" android:clickable="true" android:focusable="true" android:gravity="center" android:text="@string/pending_filter" android:textColor="@color/welcome_heading" android:textSize="@dimen/_6ssp" />
+            <TextView android:id="@+id/filter_in_progress" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="@dimen/_1sdp" android:layout_marginEnd="@dimen/_2sdp" android:layout_weight="1.15" android:background="@drawable/bg_measurement_unselected" android:clickable="true" android:focusable="true" android:gravity="center" android:text="@string/in_progress_filter" android:textColor="@color/welcome_heading" android:textSize="@dimen/_6ssp" />
+            <TextView android:id="@+id/filter_ready" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="@dimen/_1sdp" android:layout_weight="0.8" android:background="@drawable/bg_measurement_unselected" android:clickable="true" android:focusable="true" android:gravity="center" android:text="@string/ready_filter" android:textColor="@color/welcome_heading" android:textSize="@dimen/_6ssp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/orders_list_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_7sdp"
+            android:orientation="vertical" />
+
+        <LinearLayout
+            android:id="@+id/empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_orders_found_title" android:textColor="@color/welcome_heading" android:textSize="@dimen/_10ssp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:gravity="center" android:text="@string/no_orders_found_body" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_7ssp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/new_order_button"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_36sdp"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/_7sdp"
+            android:fontFamily="@font/inter_variable"
+            android:text="@string/new_order"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_7ssp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/splash_teal"
+            app:cornerRadius="@dimen/_9sdp"
+            app:icon="@drawable/ic_order_add"
+            app:iconGravity="textStart"
+            app:iconPadding="@dimen/_3sdp"
+            app:iconSize="@dimen/_13sdp"
+            app:iconTint="@color/white" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

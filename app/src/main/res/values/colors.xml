@@ -26,4 +26,15 @@
     <color name="setup_input_background">#F8F8F5</color>
     <color name="setup_input_border">#E7E9E5</color>
     <color name="measurement_selector_background">#F0F2EF</color>
+    <color name="dashboard_capacity_track">#528F84</color>
+    <color name="dashboard_capacity_progress">#A7DED3</color>
+    <color name="dashboard_nav_selected">#E2F3EE</color>
+    <color name="dashboard_order_background">#E5F3EF</color>
+    <color name="dashboard_order_icon">#007466</color>
+    <color name="dashboard_ready_background">#EAF4E9</color>
+    <color name="dashboard_ready_icon">#168047</color>
+    <color name="dashboard_delivery_background">#FFF3DE</color>
+    <color name="dashboard_delivery_icon">#A85A00</color>
+    <color name="dashboard_payment_background">#FCEDEA</color>
+    <color name="dashboard_payment_icon">#C6453B</color>
 </resources>
