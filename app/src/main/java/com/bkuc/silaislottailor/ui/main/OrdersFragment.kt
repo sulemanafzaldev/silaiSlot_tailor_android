@@ -1,6 +1,5 @@
 package com.bkuc.silaislottailor.ui.main
 
-import android.app.DatePickerDialog
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -9,20 +8,17 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.PopupMenu
-import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.core.os.bundleOf
 import androidx.core.content.ContextCompat
+import com.bkuc.silaislottailor.MainActivity
 import com.bkuc.silaislottailor.R
 import com.bkuc.silaislottailor.data.LocalOrderStore
 import com.bkuc.silaislottailor.data.TailorOrder
-import com.bkuc.silaislottailor.databinding.DialogNewOrderBinding
 import com.bkuc.silaislottailor.databinding.FragmentOrdersBinding
 import com.bkuc.silaislottailor.databinding.ItemOrderBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.NumberFormat
-import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Locale
 
 class OrdersFragment : Fragment() {
@@ -31,8 +27,8 @@ class OrdersFragment : Fragment() {
 
     private var selectedStatus: String? = null
     private var dueDateAscending: Boolean? = null
-    private val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT)
-    private val displayDateFormat = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+    private val dateFormat = java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT)
+    private val displayDateFormat = java.text.SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentOrdersBinding.inflate(inflater, container, false)
@@ -41,6 +37,7 @@ class OrdersFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         bindListeners()
+        arguments?.getString(ARG_INITIAL_QUERY)?.takeIf { it.isNotBlank() }?.let { binding.searchInput.setText(it) }
         renderOrders()
     }
 
@@ -219,73 +216,13 @@ class OrdersFragment : Fragment() {
     }
 
     private fun showNewOrderDialog() {
-        val form = DialogNewOrderBinding.inflate(layoutInflater)
-        var selectedDate = dateFormat.format(Calendar.getInstance().time)
-        form.dueDateInput.setText(displayDate(selectedDate))
-        form.dueDateInput.setOnClickListener {
-            val current = parseDate(selectedDate) ?: Calendar.getInstance()
-            DatePickerDialog(
-                requireContext(),
-                { _, year, month, dayOfMonth ->
-                    val picked = Calendar.getInstance().apply { set(year, month, dayOfMonth, 12, 0, 0) }
-                    selectedDate = dateFormat.format(picked.time)
-                    form.dueDateInput.setText(displayDate(selectedDate))
-                },
-                current.get(Calendar.YEAR),
-                current.get(Calendar.MONTH),
-                current.get(Calendar.DAY_OF_MONTH)
-            ).show()
-        }
-
-        val dialog = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.new_order_title)
-            .setView(form.root)
-            .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(R.string.save_order, null)
-            .create()
-
-        dialog.setOnShowListener {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val customer = form.customerNameInput.text?.toString()?.trim().orEmpty()
-                val phone = form.phoneInput.text?.toString()?.trim().orEmpty()
-                val description = form.itemDescriptionInput.text?.toString()?.trim().orEmpty()
-                val total = form.totalAmountInput.text?.toString()?.trim()?.toLongOrNull()
-                val dueText = form.dueAmountInput.text?.toString()?.trim().orEmpty()
-                val due = if (dueText.isEmpty()) total else dueText.toLongOrNull()
-
-                form.customerNameInput.error = null
-                form.itemDescriptionInput.error = null
-                form.totalAmountInput.error = null
-                form.dueAmountInput.error = null
-
-                when {
-                    customer.isEmpty() -> form.customerNameInput.error = getString(R.string.order_customer_required)
-                    description.isEmpty() -> form.itemDescriptionInput.error = getString(R.string.order_item_required)
-                    total == null || total <= 0L -> form.totalAmountInput.error = getString(R.string.order_total_required)
-                    due == null || due < 0L || due > total -> form.dueAmountInput.error = getString(R.string.order_due_invalid)
-                    else -> {
-                        LocalOrderStore.addOrder(requireContext(), customer, phone, description, selectedDate, total, due)
-                        selectedStatus = null
-                        binding.searchInput.text?.clear()
-                        renderOrders()
-                        dialog.dismiss()
-                        Toast.makeText(requireContext(), R.string.order_saved, Toast.LENGTH_SHORT).show()
-                    }
-                }
-            }
-        }
-        dialog.show()
+        (activity as? MainActivity)?.showNewOrder()
     }
 
     private fun displayDate(isoDate: String): String = runCatching {
         val parsed = dateFormat.parse(isoDate) ?: return isoDate
         displayDateFormat.format(parsed)
     }.getOrDefault(isoDate)
-
-    private fun parseDate(isoDate: String): Calendar? = runCatching {
-        val parsed = dateFormat.parse(isoDate) ?: return null
-        Calendar.getInstance().apply { time = parsed }
-    }.getOrNull()
 
     private fun formatAmount(amount: Long): String = NumberFormat.getIntegerInstance(Locale.US).format(amount)
 
@@ -294,15 +231,20 @@ class OrdersFragment : Fragment() {
         super.onDestroyView()
     }
 
-    private companion object {
-        const val MENU_ALL = 10
-        const val MENU_PENDING = 11
-        const val MENU_PROGRESS = 12
-        const val MENU_READY = 13
-        const val MENU_OVERDUE = 14
-        const val MENU_DELIVERED = 15
-        const val ACTION_MARK_READY = 21
-        const val ACTION_MARK_DELIVERED = 22
-        const val ACTION_DELETE = 23
+    companion object {
+        private const val ARG_INITIAL_QUERY = "initial_query"
+        private const val MENU_ALL = 10
+        private const val MENU_PENDING = 11
+        private const val MENU_PROGRESS = 12
+        private const val MENU_READY = 13
+        private const val MENU_OVERDUE = 14
+        private const val MENU_DELIVERED = 15
+        private const val ACTION_MARK_READY = 21
+        private const val ACTION_MARK_DELIVERED = 22
+        private const val ACTION_DELETE = 23
+
+        fun forCustomer(customerName: String) = OrdersFragment().apply {
+            arguments = bundleOf(ARG_INITIAL_QUERY to customerName)
+        }
     }
 }

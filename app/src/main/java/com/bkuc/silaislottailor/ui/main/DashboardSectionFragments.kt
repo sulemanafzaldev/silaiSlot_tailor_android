@@ -45,14 +45,6 @@ abstract class DashboardSectionFragment : Fragment() {
     }
 }
 
-class CustomersFragment : DashboardSectionFragment() {
-    override val titleResource = R.string.dashboard_customers_title
-    override val subtitleResource = R.string.dashboard_customers_subtitle
-    override val emptyTitleResource = R.string.dashboard_customers_empty_title
-    override val emptyBodyResource = R.string.dashboard_customers_empty_body
-    override val iconResource = R.drawable.ic_dashboard_customers
-}
-
 class CalendarFragment : DashboardSectionFragment() {
     override val titleResource = R.string.dashboard_calendar_title
     override val subtitleResource = R.string.dashboard_calendar_subtitle
