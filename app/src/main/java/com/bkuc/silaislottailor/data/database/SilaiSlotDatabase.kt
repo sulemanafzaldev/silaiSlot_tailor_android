@@ -31,6 +31,12 @@ interface SilaiSlotDao {
     @Query("SELECT * FROM orders WHERE id = :orderId LIMIT 1")
     fun observeOrder(orderId: String): Flow<OrderEntity?>
 
+    @Query("SELECT * FROM orders WHERE customerId = :customerId OR legacyCustomerId = :customerId ORDER BY deliveryDate DESC, id DESC")
+    fun observeCustomerOrders(customerId: String): Flow<List<OrderEntity>>
+
+    @Query("SELECT * FROM orders WHERE customerId = :customerId OR legacyCustomerId = :customerId ORDER BY deliveryDate DESC, id DESC")
+    suspend fun getCustomerOrders(customerId: String): List<OrderEntity>
+
     @Query("SELECT * FROM orders WHERE id = :orderId LIMIT 1")
     suspend fun getOrder(orderId: String): OrderEntity?
 
@@ -56,6 +62,14 @@ interface SilaiSlotDao {
     @Query("SELECT * FROM payment_transactions WHERE orderId = :orderId ORDER BY recordedAt, id")
     fun observePayments(orderId: String): Flow<List<PaymentEntity>>
 
+    @Query(
+        "SELECT payment_transactions.* FROM payment_transactions " +
+            "INNER JOIN orders ON orders.id = payment_transactions.orderId " +
+            "WHERE orders.customerId = :customerId OR orders.legacyCustomerId = :customerId " +
+            "ORDER BY payment_transactions.recordedAt DESC, payment_transactions.id DESC"
+    )
+    fun observeCustomerPayments(customerId: String): Flow<List<PaymentEntity>>
+
     @Query("SELECT * FROM legacy_migrations WHERE migrationKey = :migrationKey LIMIT 1")
     suspend fun findMigration(migrationKey: String): LegacyMigrationEntity?
 
@@ -76,6 +90,9 @@ interface SilaiSlotDao {
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertGarments(garments: List<OrderGarmentEntity>)
+
+    @Query("DELETE FROM order_garments WHERE orderId = :orderId")
+    suspend fun deleteGarmentsForOrder(orderId: String)
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertMeasurements(measurements: List<MeasurementEntity>)

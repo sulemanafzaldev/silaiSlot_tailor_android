@@ -72,7 +72,10 @@ class NewOrderFragment : Fragment() {
         }
         val context = requireContext()
         customers = LocalCustomerStore.getCustomers(context)
-        selectedCustomer = customers.firstOrNull { it.name == "Ahmed Khan" } ?: customers.firstOrNull()
+        val initialCustomerId = arguments?.getString(ARG_CUSTOMER_ID)
+        selectedCustomer = customers.firstOrNull { it.id == initialCustomerId }
+            ?: customers.firstOrNull { it.name == "Ahmed Khan" }
+            ?: customers.firstOrNull()
         val orderDate = Date()
         val defaultDeliveryDate = Calendar.getInstance().apply { add(Calendar.DAY_OF_MONTH, 1) }.time
         selectedDate = isoDateFormat.format(defaultDeliveryDate)
@@ -583,8 +586,13 @@ class NewOrderFragment : Fragment() {
         val hoursPerPiece: Int = 3
     )
 
-    private companion object {
+    companion object {
+        private const val ARG_CUSTOMER_ID = "new_order_customer_id"
         const val PRIORITY_NORMAL = "NORMAL"
         const val PRIORITY_URGENT = "URGENT"
+
+        fun newInstance(customerId: String? = null): NewOrderFragment = NewOrderFragment().apply {
+            arguments = Bundle().apply { putString(ARG_CUSTOMER_ID, customerId) }
+        }
     }
 }

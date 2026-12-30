@@ -339,22 +339,16 @@ class OrderDetailsFragment : Fragment() {
 
     private fun showCustomerProfile() {
         val current = order ?: return
-        val customer = LocalCustomerStore.getCustomers(requireContext()).firstOrNull { it.id == current.customerId }
-        val phone = customer?.phoneNumber?.ifBlank { current.phoneNumber } ?: current.phoneNumber
-        val orderCount = customer?.orderCount ?: LocalOrderStore.getOrders(requireContext())
-            .count { it.customerId == current.customerId || it.customerName == current.customerName }
-        val balance = customer?.balanceDue ?: current.dueAmount
-        val message = listOf(
-            getString(R.string.customer_details_phone, phone.ifBlank { "—" }),
-            getString(R.string.customer_details_orders, orderCount),
-            getString(R.string.customer_details_balance, formatAmount(balance))
-        ).joinToString("\n")
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(current.customerName)
-            .setMessage(message)
-            .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(R.string.order_view_history) { _, _ -> openCustomerOrders() }
-            .show()
+        val customerId = current.customerId.ifBlank {
+            LocalCustomerStore.getCustomers(requireContext())
+                .firstOrNull { it.name.equals(current.customerName, ignoreCase = true) }
+                ?.id.orEmpty()
+        }
+        if (customerId.isBlank()) {
+            Toast.makeText(requireContext(), R.string.customer_profile_not_found, Toast.LENGTH_SHORT).show()
+        } else {
+            (activity as? MainActivity)?.showCustomerProfile(customerId)
+        }
     }
 
     private fun reloadOrder() {

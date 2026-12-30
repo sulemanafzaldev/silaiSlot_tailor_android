@@ -13,6 +13,7 @@ import com.bkuc.silaislottailor.databinding.ActivityMainBinding
 import com.bkuc.silaislottailor.ui.main.CalendarFragment
 import com.bkuc.silaislottailor.ui.main.AddCustomerFragment
 import com.bkuc.silaislottailor.ui.main.CustomersFragment
+import com.bkuc.silaislottailor.ui.main.CustomerProfileFragment
 import com.bkuc.silaislottailor.ui.main.DeliveryAvailabilityFragment
 import com.bkuc.silaislottailor.ui.main.HomeFragment
 import com.bkuc.silaislottailor.ui.main.MainTab
@@ -22,6 +23,7 @@ import com.bkuc.silaislottailor.ui.main.OrderDetailsFragment
 import com.bkuc.silaislottailor.ui.main.OrderReviewFragment
 import com.bkuc.silaislottailor.ui.main.OrdersFragment
 import com.bkuc.silaislottailor.ui.main.RecordPaymentFragment
+import com.bkuc.silaislottailor.ui.main.SelectGarmentFragment
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -32,6 +34,10 @@ class MainActivity : AppCompatActivity() {
     private var isOrderDetailsScreen = false
     private var isRecordPaymentScreen = false
     private var isAddCustomerScreen = false
+    private var isCustomerProfileScreen = false
+    private var isGarmentSelectionScreen = false
+    private var profileOpenedFromDetails = false
+    private var detailsOpenedFromProfile = false
     private var detailsOpenedFromList = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -54,6 +60,10 @@ class MainActivity : AppCompatActivity() {
         isOrderDetailsScreen = savedInstanceState?.getBoolean(STATE_ORDER_DETAILS_SCREEN) ?: false
         isRecordPaymentScreen = savedInstanceState?.getBoolean(STATE_RECORD_PAYMENT_SCREEN) ?: false
         isAddCustomerScreen = savedInstanceState?.getBoolean(STATE_ADD_CUSTOMER_SCREEN) ?: false
+        isCustomerProfileScreen = savedInstanceState?.getBoolean(STATE_CUSTOMER_PROFILE_SCREEN) ?: false
+        isGarmentSelectionScreen = savedInstanceState?.getBoolean(STATE_GARMENT_SELECTION_SCREEN) ?: false
+        profileOpenedFromDetails = savedInstanceState?.getBoolean(STATE_PROFILE_FROM_DETAILS) ?: false
+        detailsOpenedFromProfile = savedInstanceState?.getBoolean(STATE_DETAILS_FROM_PROFILE) ?: false
         detailsOpenedFromList = savedInstanceState?.getBoolean(STATE_DETAILS_FROM_LIST) ?: false
 
         binding.navHome.setOnClickListener { showTab(MainTab.HOME) }
@@ -64,9 +74,11 @@ class MainActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 when {
+                    isGarmentSelectionScreen -> returnFromGarmentSelection()
                     isAddCustomerScreen -> returnFromAddCustomer()
                     isRecordPaymentScreen -> returnFromRecordPayment()
                     isOrderDetailsScreen -> returnFromOrderDetails()
+                    isCustomerProfileScreen -> returnFromCustomerProfile()
                     isOrderReviewScreen -> returnToNewOrder()
                     isAvailabilityScreen -> returnToNewOrder()
                     isNewOrderScreen -> showTab(MainTab.ORDERS)
@@ -79,7 +91,7 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        binding.bottomNavigation.visibility = if (isNewOrderScreen || isAvailabilityScreen || isOrderReviewScreen || isOrderDetailsScreen || isRecordPaymentScreen || isAddCustomerScreen) {
+        binding.bottomNavigation.visibility = if (isNewOrderScreen || isAvailabilityScreen || isOrderReviewScreen || isOrderDetailsScreen || isRecordPaymentScreen || isAddCustomerScreen || isCustomerProfileScreen || isGarmentSelectionScreen) {
             android.view.View.GONE
         } else android.view.View.VISIBLE
         renderSelectedTab()
@@ -97,6 +109,10 @@ class MainActivity : AppCompatActivity() {
         isOrderDetailsScreen = false
         isRecordPaymentScreen = false
         isAddCustomerScreen = false
+        isCustomerProfileScreen = false
+        isGarmentSelectionScreen = false
+        profileOpenedFromDetails = false
+        detailsOpenedFromProfile = false
         detailsOpenedFromList = false
         binding.bottomNavigation.visibility = android.view.View.VISIBLE
         renderSelectedTab()
@@ -113,6 +129,10 @@ class MainActivity : AppCompatActivity() {
         isOrderReviewScreen = false
         isOrderDetailsScreen = false
         isRecordPaymentScreen = false
+        isCustomerProfileScreen = false
+        isGarmentSelectionScreen = false
+        profileOpenedFromDetails = false
+        detailsOpenedFromProfile = false
         detailsOpenedFromList = false
         binding.bottomNavigation.visibility = android.view.View.VISIBLE
         renderSelectedTab()
@@ -140,23 +160,134 @@ class MainActivity : AppCompatActivity() {
             ADD_CUSTOMER_TAG,
             androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE
         )
-        binding.bottomNavigation.visibility = android.view.View.VISIBLE
+        binding.bottomNavigation.visibility = if (isNewOrderScreen || isOrderDetailsScreen || isCustomerProfileScreen) {
+            android.view.View.GONE
+        } else android.view.View.VISIBLE
         renderSelectedTab()
     }
 
-    fun showNewOrder() {
+    fun showNewOrder(customerId: String? = null) {
         selectedTab = MainTab.ORDERS
         isNewOrderScreen = true
         isAvailabilityScreen = false
         isOrderReviewScreen = false
         isOrderDetailsScreen = false
         isRecordPaymentScreen = false
+        isCustomerProfileScreen = false
+        isGarmentSelectionScreen = false
+        profileOpenedFromDetails = false
+        detailsOpenedFromProfile = false
         detailsOpenedFromList = false
         binding.bottomNavigation.visibility = android.view.View.GONE
         supportFragmentManager.beginTransaction()
             .setReorderingAllowed(true)
-            .replace(R.id.main_container, NewOrderFragment(), NEW_ORDER_TAG)
+            .replace(R.id.main_container, NewOrderFragment.newInstance(customerId), NEW_ORDER_TAG)
             .commit()
+    }
+
+    fun showCustomerProfile(customerId: String) {
+        if (customerId.isBlank() || isCustomerProfileScreen) return
+        profileOpenedFromDetails = isOrderDetailsScreen
+        if (profileOpenedFromDetails) {
+            isOrderDetailsScreen = false
+        }
+        isCustomerProfileScreen = true
+        isGarmentSelectionScreen = false
+        isRecordPaymentScreen = false
+        binding.bottomNavigation.visibility = android.view.View.GONE
+        supportFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .add(R.id.main_container, CustomerProfileFragment.newInstance(customerId), CUSTOMER_PROFILE_TAG)
+            .addToBackStack(CUSTOMER_PROFILE_TAG)
+            .commit()
+    }
+
+    fun showGarmentSelection(
+        customerName: String,
+        customerId: String,
+        customerIsActive: Boolean,
+        savedGarmentTypes: List<String>,
+        initialGarmentType: String? = null
+    ) {
+        if (!isCustomerProfileScreen || isGarmentSelectionScreen || customerId.isBlank()) return
+        isGarmentSelectionScreen = true
+        binding.bottomNavigation.visibility = android.view.View.GONE
+        supportFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .add(
+                R.id.main_container,
+                SelectGarmentFragment.newInstance(
+                    customerName,
+                    customerId,
+                    customerIsActive,
+                    savedGarmentTypes,
+                    initialGarmentType
+                ),
+                GARMENT_SELECTION_TAG
+            )
+            .addToBackStack(GARMENT_SELECTION_TAG)
+            .commit()
+    }
+
+    fun returnFromGarmentSelection() {
+        if (!isGarmentSelectionScreen) return
+        isGarmentSelectionScreen = false
+        supportFragmentManager.popBackStackImmediate(
+            GARMENT_SELECTION_TAG,
+            androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE
+        )
+        binding.bottomNavigation.visibility = android.view.View.GONE
+    }
+
+    fun completeGarmentSelection(garmentType: String) {
+        if (garmentType.isBlank() || !isGarmentSelectionScreen) return
+        returnFromGarmentSelection()
+        supportFragmentManager.setFragmentResult(
+            SelectGarmentFragment.RESULT_KEY,
+            Bundle().apply { putString(SelectGarmentFragment.RESULT_SELECTED_TYPE, garmentType) }
+        )
+    }
+
+    fun showCustomerOrderDetails(orderId: String) {
+        openCustomerOrderDetails(orderId, openPayment = false)
+    }
+
+    fun showCustomerPayment(orderId: String) {
+        openCustomerOrderDetails(orderId, openPayment = true)
+    }
+
+    private fun openCustomerOrderDetails(orderId: String, openPayment: Boolean) {
+        if (!isCustomerProfileScreen || orderId.isBlank()) return
+        isOrderDetailsScreen = true
+        isRecordPaymentScreen = false
+        detailsOpenedFromProfile = true
+        isNewOrderScreen = false
+        binding.bottomNavigation.visibility = android.view.View.GONE
+        supportFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .add(R.id.main_container, OrderDetailsFragment.newInstance(orderId), CUSTOMER_PROFILE_ORDER_DETAILS_TAG)
+            .commitNow()
+        if (openPayment) showRecordPayment(orderId)
+    }
+
+    fun returnFromCustomerProfile() {
+        if (!isCustomerProfileScreen) return
+        isCustomerProfileScreen = false
+        isGarmentSelectionScreen = false
+        supportFragmentManager.popBackStackImmediate(
+            CUSTOMER_PROFILE_TAG,
+            androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE
+        )
+        if (profileOpenedFromDetails) {
+            profileOpenedFromDetails = false
+            isOrderDetailsScreen = true
+            binding.bottomNavigation.visibility = android.view.View.GONE
+        } else {
+            binding.bottomNavigation.visibility = if (isNewOrderScreen || isOrderDetailsScreen) {
+                android.view.View.GONE
+            } else android.view.View.VISIBLE
+        }
+        renderSelectedTab()
     }
 
     fun showDeliveryAvailability(arguments: Bundle) {
@@ -213,6 +344,9 @@ class MainActivity : AppCompatActivity() {
         isAvailabilityScreen = false
         isOrderDetailsScreen = true
         isRecordPaymentScreen = false
+        isCustomerProfileScreen = false
+        profileOpenedFromDetails = false
+        detailsOpenedFromProfile = false
         detailsOpenedFromList = !fromReview
         isNewOrderScreen = false
         binding.bottomNavigation.visibility = android.view.View.GONE
@@ -248,6 +382,16 @@ class MainActivity : AppCompatActivity() {
 
     fun returnFromOrderDetails() {
         if (!isOrderDetailsScreen) return
+        if (detailsOpenedFromProfile) {
+            supportFragmentManager.findFragmentByTag(CUSTOMER_PROFILE_ORDER_DETAILS_TAG)?.let { details ->
+                supportFragmentManager.beginTransaction().remove(details).commit()
+            }
+            isOrderDetailsScreen = false
+            detailsOpenedFromProfile = false
+            isCustomerProfileScreen = true
+            binding.bottomNavigation.visibility = android.view.View.GONE
+            return
+        }
         if (detailsOpenedFromList) {
             supportFragmentManager.findFragmentByTag(ORDER_DETAILS_TAG)?.let { details ->
                 supportFragmentManager.beginTransaction().remove(details).commit()
@@ -300,6 +444,10 @@ class MainActivity : AppCompatActivity() {
         outState.putBoolean(STATE_ORDER_DETAILS_SCREEN, isOrderDetailsScreen)
         outState.putBoolean(STATE_RECORD_PAYMENT_SCREEN, isRecordPaymentScreen)
         outState.putBoolean(STATE_ADD_CUSTOMER_SCREEN, isAddCustomerScreen)
+        outState.putBoolean(STATE_CUSTOMER_PROFILE_SCREEN, isCustomerProfileScreen)
+        outState.putBoolean(STATE_GARMENT_SELECTION_SCREEN, isGarmentSelectionScreen)
+        outState.putBoolean(STATE_PROFILE_FROM_DETAILS, profileOpenedFromDetails)
+        outState.putBoolean(STATE_DETAILS_FROM_PROFILE, detailsOpenedFromProfile)
         outState.putBoolean(STATE_DETAILS_FROM_LIST, detailsOpenedFromList)
         super.onSaveInstanceState(outState)
     }
@@ -319,6 +467,10 @@ class MainActivity : AppCompatActivity() {
         const val STATE_ORDER_DETAILS_SCREEN = "order_details_screen"
         const val STATE_RECORD_PAYMENT_SCREEN = "record_payment_screen"
         const val STATE_ADD_CUSTOMER_SCREEN = "add_customer_screen"
+        const val STATE_CUSTOMER_PROFILE_SCREEN = "customer_profile_screen"
+        const val STATE_GARMENT_SELECTION_SCREEN = "garment_selection_screen"
+        const val STATE_PROFILE_FROM_DETAILS = "customer_profile_from_details"
+        const val STATE_DETAILS_FROM_PROFILE = "customer_details_from_profile"
         const val STATE_DETAILS_FROM_LIST = "order_details_from_list"
         const val NEW_ORDER_TAG = "NEW_ORDER"
         const val AVAILABILITY_TAG = "DELIVERY_AVAILABILITY"
@@ -326,5 +478,8 @@ class MainActivity : AppCompatActivity() {
         const val ORDER_DETAILS_TAG = "ORDER_DETAILS"
         const val RECORD_PAYMENT_TAG = "RECORD_PAYMENT"
         const val ADD_CUSTOMER_TAG = "ADD_CUSTOMER"
+        const val CUSTOMER_PROFILE_TAG = "CUSTOMER_PROFILE"
+        const val CUSTOMER_PROFILE_ORDER_DETAILS_TAG = "CUSTOMER_PROFILE_ORDER_DETAILS"
+        const val GARMENT_SELECTION_TAG = "GARMENT_SELECTION"
     }
 }

@@ -61,6 +61,17 @@ object LocalOrderStore {
         val stored = preferences.getString(KEY_ORDERS_JSON, null)
         if (stored == null) return sampleOrders().also { saveOrders(context, it) }
 
+        return parseStoredOrders(context, stored)
+    }
+
+    /** Reads saved orders without generating demo rows for a new shop. */
+    fun getStoredOrders(context: Context): List<TailorOrder> {
+        val stored = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .getString(KEY_ORDERS_JSON, null) ?: return emptyList()
+        return parseStoredOrders(context, stored)
+    }
+
+    private fun parseStoredOrders(context: Context, stored: String): List<TailorOrder> {
         val orders = runCatching {
             val json = JSONArray(stored)
             (0 until json.length()).mapNotNull { index ->

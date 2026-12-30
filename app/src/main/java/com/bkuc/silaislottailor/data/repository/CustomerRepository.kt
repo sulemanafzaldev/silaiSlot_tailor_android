@@ -5,13 +5,20 @@ import androidx.room.withTransaction
 import com.bkuc.silaislottailor.data.CustomerMeasurements
 import com.bkuc.silaislottailor.data.LocalCustomerStore
 import com.bkuc.silaislottailor.data.LocalMeasurementStore
+import com.bkuc.silaislottailor.data.LocalOrderStore
+import com.bkuc.silaislottailor.data.SetupBackupStore
+import com.bkuc.silaislottailor.data.TailorOrder
 import com.bkuc.silaislottailor.data.TailorCustomer
 import com.bkuc.silaislottailor.data.database.CustomerEntity
 import com.bkuc.silaislottailor.data.database.LegacySharedPreferencesMigration
 import com.bkuc.silaislottailor.data.database.MeasurementEntity
+import com.bkuc.silaislottailor.data.database.OrderEntity
+import com.bkuc.silaislottailor.data.database.OrderGarmentEntity
+import com.bkuc.silaislottailor.data.database.PaymentEntity
 import com.bkuc.silaislottailor.data.database.SilaiSlotDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
@@ -32,6 +39,13 @@ data class NewCustomerDetails(
     val photoUri: String
 )
 
+data class CustomerProfileData(
+    val customer: CustomerEntity?,
+    val orders: List<com.bkuc.silaislottailor.data.database.OrderEntity>,
+    val measurements: List<MeasurementEntity>,
+    val payments: List<com.bkuc.silaislottailor.data.database.PaymentEntity>
+)
+
 /** Room is authoritative for customer details and measurements. */
 class CustomerRepository(context: Context) {
     private val appContext = context.applicationContext
@@ -42,6 +56,25 @@ class CustomerRepository(context: Context) {
         LegacySharedPreferencesMigration.migrate(appContext, database)
         emitAll(dao.observeActiveCustomers())
     }.flowOn(Dispatchers.IO)
+
+    fun observeProfile(customerId: String): Flow<CustomerProfileData> = flow {
+        refreshLegacyOrderState(customerId)
+        emitAll(
+            combine(
+                dao.observeCustomer(customerId),
+                dao.observeCustomerOrders(customerId),
+                dao.observeMeasurements(customerId),
+                dao.observeCustomerPayments(customerId)
+            ) { customer, orders, measurements, payments ->
+                CustomerProfileData(customer, orders, measurements, payments)
+            }
+        )
+    }.flowOn(Dispatchers.IO)
+
+    suspend fun refreshLegacyOrderState(customerId: String) {
+        LegacySharedPreferencesMigration.migrate(appContext, database)
+        synchronizeLegacyOrders(customerId)
+    }
 
     suspend fun nextCustomerId(): String {
         LegacySharedPreferencesMigration.migrate(appContext, database)
@@ -56,59 +89,56 @@ class CustomerRepository(context: Context) {
     }
 
     suspend fun createCustomer(details: NewCustomerDetails): CustomerEntity {
-        val name = details.name.trim().take(MAX_NAME_LENGTH)
-        require(name.isNotEmpty()) { "Customer name is required" }
-        val phone = formatPhone(details.countryCode, details.mobileNumber)
-        require(phone.isNotBlank()) { "A valid mobile number is required" }
-        val whatsApp = if (details.sameWhatsAppNumber) phone else {
-            details.whatsAppNumber.trim().take(MAX_PHONE_LENGTH).let { value ->
-                if (value.isBlank()) "" else formatPhone(details.countryCode, value).also {
-                    require(it.isNotBlank()) { "A valid WhatsApp number is required" }
-                }
-            }
-        }
+        val normalized = normalizeDetails(details)
 
         LegacySharedPreferencesMigration.migrate(appContext, database)
         val customer = database.withTransaction {
             val newCustomer = CustomerEntity(
                 id = nextId(dao.getAllCustomers().map(CustomerEntity::id)),
-                name = name,
-                phoneNumber = phone,
+                name = normalized.name,
+                phoneNumber = normalized.phone,
                 legacyOrderCount = 0,
                 legacyBalanceDue = 0L,
                 archived = false,
-                whatsAppNumber = whatsApp,
-                city = details.city.trim().take(MAX_CITY_LENGTH),
-                address = details.address.trim().take(MAX_ADDRESS_LENGTH),
-                notes = details.notes.trim().take(MAX_NOTES_LENGTH),
-                photoUri = details.photoUri.take(MAX_PHOTO_URI_LENGTH)
+                whatsAppNumber = normalized.whatsApp,
+                city = normalized.city,
+                address = normalized.address,
+                notes = normalized.notes,
+                photoUri = normalized.photoUri
             )
             dao.insertCustomer(newCustomer)
             newCustomer
         }
 
-        LocalCustomerStore.synchronizeCustomer(
-            appContext,
-            TailorCustomer(
-                id = customer.id,
-                name = customer.name,
-                phoneNumber = customer.phoneNumber,
-                orderCount = customer.legacyOrderCount,
-                balanceDue = customer.legacyBalanceDue,
-                whatsAppNumber = customer.whatsAppNumber,
-                city = customer.city,
-                address = customer.address,
-                notes = customer.notes,
-                photoUri = customer.photoUri
-            )
-        )
+        customer.synchronizeLegacyStore()
         return customer
+    }
+
+    suspend fun updateCustomerDetails(customerId: String, details: NewCustomerDetails): CustomerEntity {
+        val normalized = normalizeDetails(details)
+        LegacySharedPreferencesMigration.migrate(appContext, database)
+        val updated = database.withTransaction {
+            val current = requireNotNull(dao.getCustomer(customerId)) { "Customer no longer exists" }
+            current.copy(
+                name = normalized.name,
+                phoneNumber = normalized.phone,
+                whatsAppNumber = normalized.whatsApp,
+                city = normalized.city,
+                address = normalized.address,
+                notes = normalized.notes,
+                photoUri = normalized.photoUri
+            ).also { check(dao.updateCustomer(it) == 1) { "Customer update did not affect one row" } }
+        }
+        updated.synchronizeLegacyStore()
+        return updated
     }
 
     suspend fun saveInitialMeasurements(
         customerId: String,
         measurements: CustomerMeasurements,
-        measurementUnit: String
+        measurementUnit: String,
+        garmentType: String = GARMENT_TYPE,
+        fitNotes: String = ""
     ) {
         LegacySharedPreferencesMigration.migrate(appContext, database)
         val capturedAt = SimpleDateFormat(ISO_DATE_PATTERN, Locale.ROOT).format(Date())
@@ -121,10 +151,10 @@ class CustomerRepository(context: Context) {
                         id = UUID.randomUUID().toString(),
                         customerId = customerId,
                         legacyCustomerId = customerId,
-                        garmentType = GARMENT_TYPE,
+                        garmentType = garmentType,
                         measurementUnit = measurementUnit,
                         measurementsJson = normalized.toSnapshotJson(),
-                        fitNotes = "",
+                        fitNotes = fitNotes,
                         capturedAt = capturedAt
                     )
                 )
@@ -132,6 +162,135 @@ class CustomerRepository(context: Context) {
         }
         LocalMeasurementStore.save(appContext, customerId, normalized)
     }
+
+    private fun normalizeDetails(details: NewCustomerDetails): NormalizedCustomerDetails {
+        val name = details.name.trim().take(MAX_NAME_LENGTH)
+        require(name.isNotEmpty()) { "Customer name is required" }
+        val phone = formatPhone(details.countryCode, details.mobileNumber)
+        require(phone.isNotBlank()) { "A valid mobile number is required" }
+        val whatsApp = if (details.sameWhatsAppNumber) phone else {
+            details.whatsAppNumber.trim().take(MAX_PHONE_LENGTH).let { value ->
+                if (value.isBlank()) "" else formatPhone(details.countryCode, value).also {
+                    require(it.isNotBlank()) { "A valid WhatsApp number is required" }
+                }
+            }
+        }
+        return NormalizedCustomerDetails(
+            name = name,
+            phone = phone,
+            whatsApp = whatsApp,
+            city = details.city.trim().take(MAX_CITY_LENGTH),
+            address = details.address.trim().take(MAX_ADDRESS_LENGTH),
+            notes = details.notes.trim().take(MAX_NOTES_LENGTH),
+            photoUri = details.photoUri.take(MAX_PHOTO_URI_LENGTH)
+        )
+    }
+
+    private fun CustomerEntity.synchronizeLegacyStore() {
+        LocalCustomerStore.synchronizeCustomer(
+            appContext,
+            TailorCustomer(
+                id = id,
+                name = name,
+                phoneNumber = phoneNumber,
+                orderCount = legacyOrderCount,
+                balanceDue = legacyBalanceDue,
+                whatsAppNumber = whatsAppNumber,
+                city = city,
+                address = address,
+                notes = notes,
+                photoUri = photoUri
+            )
+        )
+    }
+
+    private suspend fun synchronizeLegacyOrders(customerId: String) {
+        val customer = dao.getCustomer(customerId) ?: return
+        val legacyOrders = LocalOrderStore.getStoredOrders(appContext).filter { order ->
+            order.customerId == customerId ||
+                (order.customerId.isBlank() && order.customerName.equals(customer.name, ignoreCase = true))
+        }
+        if (legacyOrders.isEmpty()) return
+        val currencyCode = SetupBackupStore.savedSetup(appContext)?.optString("currencyCode")
+            ?.takeIf(String::isNotBlank) ?: DEFAULT_CURRENCY_CODE
+
+        database.withTransaction {
+            legacyOrders.forEach { legacy ->
+                val existing = dao.getOrder(legacy.id)
+                val order = legacy.toEntity(customerId, currencyCode)
+                if (existing == null) {
+                    dao.insertOrders(listOf(order))
+                    legacy.toGarments().takeIf { it.isNotEmpty() }?.let { dao.insertGarments(it) }
+                    legacy.toLegacyAdvance()?.let { dao.insertPayments(listOf(it)) }
+                } else {
+                    check(dao.updateOrder(order.copy(customerId = existing.customerId ?: customerId)) == 1) {
+                        "Customer order update did not affect one row"
+                    }
+                    dao.deleteGarmentsForOrder(legacy.id)
+                    legacy.toGarments().takeIf { it.isNotEmpty() }?.let { dao.insertGarments(it) }
+                }
+            }
+            val current = dao.getCustomer(customerId) ?: return@withTransaction
+            val customerOrders = dao.getCustomerOrders(customerId)
+            if (customerOrders.isNotEmpty()) {
+                val updatedCustomer = current.copy(
+                    legacyOrderCount = maxOf(current.legacyOrderCount, customerOrders.size),
+                    legacyBalanceDue = customerOrders.sumOf { it.dueAmount.coerceAtLeast(0L) }
+                )
+                check(dao.updateCustomer(updatedCustomer) == 1) { "Customer summary update did not affect one row" }
+            }
+        }
+    }
+
+    private fun TailorOrder.toEntity(customerId: String, currencyCode: String) = OrderEntity(
+        id = id,
+        customerId = customerId,
+        legacyCustomerId = customerId,
+        customerNameSnapshot = customerName,
+        phoneNumberSnapshot = phoneNumber,
+        itemDescription = itemDescription,
+        status = status,
+        requestedDeliveryDate = dueDate,
+        deliveryDate = dueDate,
+        totalAmount = totalAmount.coerceAtLeast(0L),
+        dueAmount = dueAmount.coerceAtLeast(0L),
+        subtotalAmount = subtotalAmount.coerceAtLeast(0L),
+        discountAmount = discountAmount.coerceAtLeast(0L),
+        advancePayment = advancePayment.coerceAtLeast(0L),
+        paymentMethod = paymentMethod,
+        priority = priority,
+        manualSlipNumber = manualSlipNumber,
+        fabricDesignDetails = fabricDesignDetails,
+        estimatedWorkloadMinutes = estimatedWorkloadMinutes.coerceAtLeast(0),
+        measurementSnapshot = measurementSnapshot,
+        createdAt = createdAt,
+        currencyCode = currencyCode
+    )
+
+    private fun TailorOrder.toGarments() = garments.map { garment ->
+        val minutesPerPiece = (garment.hoursPerPiece.coerceAtLeast(0).toLong() * 60L)
+            .coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+        OrderGarmentEntity(
+            orderId = id,
+            name = garment.name,
+            quantity = garment.quantity.coerceAtLeast(0),
+            unitPrice = garment.unitPrice.coerceAtLeast(0L),
+            minutesPerPiece = minutesPerPiece
+        )
+    }
+
+    private fun TailorOrder.toLegacyAdvance(): PaymentEntity? = advancePayment
+        .takeIf { it > 0L }
+        ?.let { amount ->
+            PaymentEntity(
+                id = "legacy-aggregate-$id",
+                orderId = id,
+                amount = amount,
+                method = paymentMethod,
+                recordedAt = createdAt.ifBlank { dueDate },
+                legacyAggregate = true
+            )
+        }
 
     private fun nextId(ids: List<String>): String {
         val next = ids.mapNotNull { it.substringAfterLast('-').toIntOrNull() }.maxOrNull()?.plus(1) ?: 1
@@ -165,8 +324,19 @@ class CustomerRepository(context: Context) {
         }
     }
 
+    private data class NormalizedCustomerDetails(
+        val name: String,
+        val phone: String,
+        val whatsApp: String,
+        val city: String,
+        val address: String,
+        val notes: String,
+        val photoUri: String
+    )
+
     private companion object {
         const val DEFAULT_COUNTRY_CODE = "92"
+        const val DEFAULT_CURRENCY_CODE = "PKR"
         const val GARMENT_TYPE = "SHALWAR_KAMEEZ"
         const val ISO_DATE_PATTERN = "yyyy-MM-dd"
         const val MIN_PHONE_DIGITS = 7

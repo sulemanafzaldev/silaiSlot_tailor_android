@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/garment_option_card"
+    android:layout_width="0dp"
+    android:layout_height="@dimen/_72sdp"
+    android:layout_marginBottom="@dimen/_3sdp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/welcome_card_background"
+    app:cardCornerRadius="@dimen/_6sdp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/welcome_border"
+    app:strokeWidth="@dimen/_1sdp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/_3sdp">
+
+            <ImageView
+                android:id="@+id/garment_option_icon"
+                android:layout_width="@dimen/_31sdp"
+                android:layout_height="@dimen/_31sdp"
+                android:background="@drawable/bg_garment_option_icon"
+                android:contentDescription="@null"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/ic_garment_shirt"
+                app:tint="@color/splash_teal" />
+
+            <TextView
+                android:id="@+id/garment_option_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:ellipsize="end"
+                android:fontFamily="@font/inter_variable"
+                android:gravity="center"
+                android:maxLines="2"
+                android:textColor="@color/welcome_heading"
+                android:textSize="@dimen/_5ssp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/garment_option_selected"
+            android:layout_width="@dimen/_11sdp"
+            android:layout_height="@dimen/_11sdp"
+            android:layout_gravity="top|end"
+            android:layout_margin="@dimen/_3sdp"
+            android:background="@drawable/bg_garment_selected_check"
+            android:gravity="center"
+            android:text="✓"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_5ssp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </FrameLayout>
+</com.google.android.material.card.MaterialCardView>

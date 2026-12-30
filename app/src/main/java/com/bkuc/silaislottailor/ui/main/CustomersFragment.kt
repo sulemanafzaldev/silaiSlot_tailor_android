@@ -19,7 +19,6 @@ import com.bkuc.silaislottailor.data.LocalCustomerStore
 import com.bkuc.silaislottailor.data.TailorCustomer
 import com.bkuc.silaislottailor.databinding.FragmentCustomersBinding
 import com.bkuc.silaislottailor.databinding.ItemCustomerBinding
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -161,17 +160,7 @@ class CustomersFragment : Fragment() {
     }
 
     private fun showCustomerDetails(customer: TailorCustomer) {
-        val phone = customer.phoneNumber.ifBlank { getString(R.string.customer_phone_unavailable) }
-        val details = listOf(
-            getString(R.string.customer_details_phone, phone),
-            getString(R.string.customer_details_orders, customer.orderCount),
-            getString(R.string.customer_details_balance, formatAmount(customer.balanceDue))
-        ).joinToString("\n")
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(customer.name)
-            .setMessage(details)
-            .setPositiveButton(R.string.cancel, null)
-            .show()
+        (activity as? MainActivity)?.showCustomerProfile(customer.id)
     }
 
     private fun initials(name: String): String = name.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
