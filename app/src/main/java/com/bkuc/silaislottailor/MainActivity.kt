@@ -11,19 +11,28 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.bkuc.silaislottailor.databinding.ActivityMainBinding
 import com.bkuc.silaislottailor.ui.main.CalendarFragment
+import com.bkuc.silaislottailor.ui.main.AddCustomerFragment
 import com.bkuc.silaislottailor.ui.main.CustomersFragment
 import com.bkuc.silaislottailor.ui.main.DeliveryAvailabilityFragment
 import com.bkuc.silaislottailor.ui.main.HomeFragment
 import com.bkuc.silaislottailor.ui.main.MainTab
 import com.bkuc.silaislottailor.ui.main.MoreFragment
 import com.bkuc.silaislottailor.ui.main.NewOrderFragment
+import com.bkuc.silaislottailor.ui.main.OrderDetailsFragment
+import com.bkuc.silaislottailor.ui.main.OrderReviewFragment
 import com.bkuc.silaislottailor.ui.main.OrdersFragment
+import com.bkuc.silaislottailor.ui.main.RecordPaymentFragment
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private var selectedTab = MainTab.HOME
     private var isNewOrderScreen = false
     private var isAvailabilityScreen = false
+    private var isOrderReviewScreen = false
+    private var isOrderDetailsScreen = false
+    private var isRecordPaymentScreen = false
+    private var isAddCustomerScreen = false
+    private var detailsOpenedFromList = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,6 +50,11 @@ class MainActivity : AppCompatActivity() {
             ?: MainTab.HOME
         isNewOrderScreen = savedInstanceState?.getBoolean(STATE_NEW_ORDER_SCREEN) ?: false
         isAvailabilityScreen = savedInstanceState?.getBoolean(STATE_AVAILABILITY_SCREEN) ?: false
+        isOrderReviewScreen = savedInstanceState?.getBoolean(STATE_ORDER_REVIEW_SCREEN) ?: false
+        isOrderDetailsScreen = savedInstanceState?.getBoolean(STATE_ORDER_DETAILS_SCREEN) ?: false
+        isRecordPaymentScreen = savedInstanceState?.getBoolean(STATE_RECORD_PAYMENT_SCREEN) ?: false
+        isAddCustomerScreen = savedInstanceState?.getBoolean(STATE_ADD_CUSTOMER_SCREEN) ?: false
+        detailsOpenedFromList = savedInstanceState?.getBoolean(STATE_DETAILS_FROM_LIST) ?: false
 
         binding.navHome.setOnClickListener { showTab(MainTab.HOME) }
         binding.navOrders.setOnClickListener { showTab(MainTab.ORDERS) }
@@ -50,6 +64,10 @@ class MainActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 when {
+                    isAddCustomerScreen -> returnFromAddCustomer()
+                    isRecordPaymentScreen -> returnFromRecordPayment()
+                    isOrderDetailsScreen -> returnFromOrderDetails()
+                    isOrderReviewScreen -> returnToNewOrder()
                     isAvailabilityScreen -> returnToNewOrder()
                     isNewOrderScreen -> showTab(MainTab.ORDERS)
                     selectedTab != MainTab.HOME -> showTab(MainTab.HOME)
@@ -61,7 +79,9 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        binding.bottomNavigation.visibility = if (isNewOrderScreen) android.view.View.GONE else android.view.View.VISIBLE
+        binding.bottomNavigation.visibility = if (isNewOrderScreen || isAvailabilityScreen || isOrderReviewScreen || isOrderDetailsScreen || isRecordPaymentScreen || isAddCustomerScreen) {
+            android.view.View.GONE
+        } else android.view.View.VISIBLE
         renderSelectedTab()
         if (savedInstanceState == null) showTab(MainTab.HOME)
     }
@@ -73,6 +93,11 @@ class MainActivity : AppCompatActivity() {
         selectedTab = tab
         isNewOrderScreen = false
         isAvailabilityScreen = false
+        isOrderReviewScreen = false
+        isOrderDetailsScreen = false
+        isRecordPaymentScreen = false
+        isAddCustomerScreen = false
+        detailsOpenedFromList = false
         binding.bottomNavigation.visibility = android.view.View.VISIBLE
         renderSelectedTab()
         supportFragmentManager.beginTransaction()
@@ -85,6 +110,10 @@ class MainActivity : AppCompatActivity() {
         selectedTab = MainTab.ORDERS
         isNewOrderScreen = false
         isAvailabilityScreen = false
+        isOrderReviewScreen = false
+        isOrderDetailsScreen = false
+        isRecordPaymentScreen = false
+        detailsOpenedFromList = false
         binding.bottomNavigation.visibility = android.view.View.VISIBLE
         renderSelectedTab()
         supportFragmentManager.beginTransaction()
@@ -93,10 +122,36 @@ class MainActivity : AppCompatActivity() {
             .commit()
     }
 
+    fun showAddCustomer(forOrder: Boolean = false) {
+        if (isAddCustomerScreen) return
+        isAddCustomerScreen = true
+        binding.bottomNavigation.visibility = android.view.View.GONE
+        supportFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .add(R.id.main_container, AddCustomerFragment.newInstance(forOrder), ADD_CUSTOMER_TAG)
+            .addToBackStack(ADD_CUSTOMER_TAG)
+            .commit()
+    }
+
+    fun returnFromAddCustomer() {
+        if (!isAddCustomerScreen) return
+        isAddCustomerScreen = false
+        supportFragmentManager.popBackStackImmediate(
+            ADD_CUSTOMER_TAG,
+            androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE
+        )
+        binding.bottomNavigation.visibility = android.view.View.VISIBLE
+        renderSelectedTab()
+    }
+
     fun showNewOrder() {
         selectedTab = MainTab.ORDERS
         isNewOrderScreen = true
         isAvailabilityScreen = false
+        isOrderReviewScreen = false
+        isOrderDetailsScreen = false
+        isRecordPaymentScreen = false
+        detailsOpenedFromList = false
         binding.bottomNavigation.visibility = android.view.View.GONE
         supportFragmentManager.beginTransaction()
             .setReorderingAllowed(true)
@@ -117,11 +172,93 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun returnToNewOrder() {
+        if (isOrderReviewScreen) {
+            supportFragmentManager.findFragmentByTag(ORDER_REVIEW_TAG)?.let { review ->
+                supportFragmentManager.beginTransaction().remove(review).commit()
+            }
+            isOrderReviewScreen = false
+            isAvailabilityScreen = false
+            isNewOrderScreen = true
+            binding.bottomNavigation.visibility = android.view.View.GONE
+            return
+        }
         if (!isAvailabilityScreen) return
         isAvailabilityScreen = false
         isNewOrderScreen = true
         binding.bottomNavigation.visibility = android.view.View.GONE
         supportFragmentManager.popBackStack()
+    }
+
+    fun showOrderReview(arguments: Bundle) {
+        if (supportFragmentManager.backStackEntryCount > 0) {
+            supportFragmentManager.popBackStackImmediate(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        }
+        isAvailabilityScreen = false
+        isOrderReviewScreen = true
+        isNewOrderScreen = true
+        binding.bottomNavigation.visibility = android.view.View.GONE
+        supportFragmentManager.findFragmentByTag(ORDER_REVIEW_TAG)?.let { existing ->
+            supportFragmentManager.beginTransaction().remove(existing).commitNow()
+        }
+        supportFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .add(R.id.main_container, OrderReviewFragment.newInstance(arguments), ORDER_REVIEW_TAG)
+            .commit()
+    }
+
+    fun showOrderDetails(orderId: String) {
+        val fromReview = isOrderReviewScreen
+        selectedTab = MainTab.ORDERS
+        isOrderReviewScreen = false
+        isAvailabilityScreen = false
+        isOrderDetailsScreen = true
+        isRecordPaymentScreen = false
+        detailsOpenedFromList = !fromReview
+        isNewOrderScreen = false
+        binding.bottomNavigation.visibility = android.view.View.GONE
+        val transaction = supportFragmentManager.beginTransaction().setReorderingAllowed(true)
+        if (fromReview) {
+            transaction.replace(R.id.main_container, OrderDetailsFragment.newInstance(orderId), ORDER_DETAILS_TAG)
+        } else {
+            transaction.add(R.id.main_container, OrderDetailsFragment.newInstance(orderId), ORDER_DETAILS_TAG)
+        }
+        transaction.commit()
+    }
+
+    fun showRecordPayment(orderId: String) {
+        if (!isOrderDetailsScreen || isRecordPaymentScreen) return
+        isRecordPaymentScreen = true
+        binding.bottomNavigation.visibility = android.view.View.GONE
+        supportFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .add(R.id.main_container, RecordPaymentFragment.newInstance(orderId), RECORD_PAYMENT_TAG)
+            .addToBackStack(RECORD_PAYMENT_TAG)
+            .commit()
+    }
+
+    fun returnFromRecordPayment() {
+        if (!isRecordPaymentScreen) return
+        isRecordPaymentScreen = false
+        binding.bottomNavigation.visibility = android.view.View.GONE
+        supportFragmentManager.popBackStackImmediate(
+            RECORD_PAYMENT_TAG,
+            androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE
+        )
+    }
+
+    fun returnFromOrderDetails() {
+        if (!isOrderDetailsScreen) return
+        if (detailsOpenedFromList) {
+            supportFragmentManager.findFragmentByTag(ORDER_DETAILS_TAG)?.let { details ->
+                supportFragmentManager.beginTransaction().remove(details).commit()
+            }
+            isOrderDetailsScreen = false
+            detailsOpenedFromList = false
+            isNewOrderScreen = false
+            binding.bottomNavigation.visibility = android.view.View.VISIBLE
+        } else {
+            showTab(MainTab.ORDERS)
+        }
     }
 
     private fun renderSelectedTab() {
@@ -159,6 +296,11 @@ class MainActivity : AppCompatActivity() {
         outState.putString(STATE_SELECTED_TAB, selectedTab.name)
         outState.putBoolean(STATE_NEW_ORDER_SCREEN, isNewOrderScreen)
         outState.putBoolean(STATE_AVAILABILITY_SCREEN, isAvailabilityScreen)
+        outState.putBoolean(STATE_ORDER_REVIEW_SCREEN, isOrderReviewScreen)
+        outState.putBoolean(STATE_ORDER_DETAILS_SCREEN, isOrderDetailsScreen)
+        outState.putBoolean(STATE_RECORD_PAYMENT_SCREEN, isRecordPaymentScreen)
+        outState.putBoolean(STATE_ADD_CUSTOMER_SCREEN, isAddCustomerScreen)
+        outState.putBoolean(STATE_DETAILS_FROM_LIST, detailsOpenedFromList)
         super.onSaveInstanceState(outState)
     }
 
@@ -173,7 +315,16 @@ class MainActivity : AppCompatActivity() {
         const val STATE_SELECTED_TAB = "selected_tab"
         const val STATE_NEW_ORDER_SCREEN = "new_order_screen"
         const val STATE_AVAILABILITY_SCREEN = "availability_screen"
+        const val STATE_ORDER_REVIEW_SCREEN = "order_review_screen"
+        const val STATE_ORDER_DETAILS_SCREEN = "order_details_screen"
+        const val STATE_RECORD_PAYMENT_SCREEN = "record_payment_screen"
+        const val STATE_ADD_CUSTOMER_SCREEN = "add_customer_screen"
+        const val STATE_DETAILS_FROM_LIST = "order_details_from_list"
         const val NEW_ORDER_TAG = "NEW_ORDER"
         const val AVAILABILITY_TAG = "DELIVERY_AVAILABILITY"
+        const val ORDER_REVIEW_TAG = "ORDER_REVIEW"
+        const val ORDER_DETAILS_TAG = "ORDER_DETAILS"
+        const val RECORD_PAYMENT_TAG = "RECORD_PAYMENT"
+        const val ADD_CUSTOMER_TAG = "ADD_CUSTOMER"
     }
 }

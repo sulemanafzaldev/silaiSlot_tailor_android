@@ -135,14 +135,19 @@ class DeliveryAvailabilityFragment : Fragment() {
 
     private fun acceptRecommendedDate() {
         if (recommendedCapacity - recommendedBooked < requiredMinutes) return
+        val acceptedDate = isoDateFormat.format(recommendedDate.time)
         parentFragmentManager.setFragmentResult(
             RESULT_KEY,
-            Bundle().apply {
-                putBoolean(RESULT_ACCEPTED, true)
-                putString(RESULT_DELIVERY_DATE, isoDateFormat.format(recommendedDate.time))
-            }
+            Bundle().apply { putString(RESULT_DELIVERY_DATE, acceptedDate) }
         )
-        (activity as? MainActivity)?.returnToNewOrder()
+        val reviewArguments = Bundle(requireArguments()).apply {
+            putString(OrderReviewFragment.ARG_DELIVERY_DATE, acceptedDate)
+            putInt(
+                OrderReviewFragment.ARG_REMAINING_CAPACITY,
+                (recommendedCapacity - recommendedBooked - requiredMinutes).coerceAtLeast(0)
+            )
+        }
+        (activity as? MainActivity)?.showOrderReview(reviewArguments)
     }
 
     private fun capacityUntil(deliveryDate: Calendar): Int {
@@ -281,9 +286,7 @@ class DeliveryAvailabilityFragment : Fragment() {
         const val ARG_RECOMMENDED_BOOKED = "recommended_booked"
         const val ARG_RECOMMENDED_REMAINING = "recommended_remaining"
         const val RESULT_KEY = "delivery_availability_result"
-        const val RESULT_ACCEPTED = "accepted"
         const val RESULT_DELIVERY_DATE = "delivery_date"
-
         private const val STATE_REQUESTED_DATE = "state_requested_date"
         private const val STATE_RECOMMENDED_DATE = "state_recommended_date"
 

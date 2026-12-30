@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.bkuc.silaislottailor.MainActivity
 import com.bkuc.silaislottailor.R
+import com.bkuc.silaislottailor.SilaiSlotApplication
 import com.bkuc.silaislottailor.data.SetupBackupStore
 import com.bkuc.silaislottailor.databinding.FragmentSetupCompleteBinding
 import java.text.SimpleDateFormat
@@ -33,6 +34,7 @@ class SetupCompleteFragment : Fragment() {
         }
         binding.dashboardButton.setOnClickListener {
             SetupBackupStore.completeSetup(requireContext())
+            (requireActivity().application as? SilaiSlotApplication)?.requestLegacyDataMigration()
             startActivity(Intent(requireContext(), MainActivity::class.java))
             requireActivity().finish()
         }

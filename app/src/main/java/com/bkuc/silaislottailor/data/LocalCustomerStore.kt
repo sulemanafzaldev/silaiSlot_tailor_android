@@ -9,7 +9,12 @@ data class TailorCustomer(
     val name: String,
     val phoneNumber: String,
     val orderCount: Int,
-    val balanceDue: Long
+    val balanceDue: Long,
+    val whatsAppNumber: String = "",
+    val city: String = "",
+    val address: String = "",
+    val notes: String = "",
+    val photoUri: String = ""
 )
 
 object LocalCustomerStore {
@@ -51,6 +56,27 @@ object LocalCustomerStore {
         })
     }
 
+    /** Mirrors the Room-backed balance while legacy customer screens are still in use. */
+    fun synchronizeBalanceDue(context: Context, customerId: String, balanceDue: Long) {
+        if (customerId.isBlank()) return
+        saveCustomers(context, getCustomers(context).map { customer ->
+            if (customer.id == customerId) customer.copy(balanceDue = balanceDue.coerceAtLeast(0L)) else customer
+        })
+    }
+
+    /** Mirrors a Room-created customer for screens that are still reading the legacy store. */
+    fun synchronizeCustomer(context: Context, customer: TailorCustomer) {
+        if (customer.id.isBlank()) return
+        val preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+        val current = preferences.getString(KEY_CUSTOMERS_JSON, null)?.let { stored ->
+            runCatching {
+                val json = JSONArray(stored)
+                (0 until json.length()).mapNotNull { index -> json.optJSONObject(index)?.toCustomer() }
+            }.getOrDefault(emptyList())
+        }.orEmpty()
+        saveCustomers(context, listOf(customer) + current.filterNot { it.id == customer.id })
+    }
+
     private fun saveCustomers(context: Context, customers: List<TailorCustomer>) {
         val json = JSONArray().apply {
             customers.forEach { customer ->
@@ -59,7 +85,12 @@ object LocalCustomerStore {
                     .put("name", customer.name)
                     .put("phoneNumber", customer.phoneNumber)
                     .put("orderCount", customer.orderCount)
-                    .put("balanceDue", customer.balanceDue))
+                    .put("balanceDue", customer.balanceDue)
+                    .put("whatsAppNumber", customer.whatsAppNumber)
+                    .put("city", customer.city)
+                    .put("address", customer.address)
+                    .put("notes", customer.notes)
+                    .put("photoUri", customer.photoUri))
             }
         }
         context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
@@ -73,7 +104,12 @@ object LocalCustomerStore {
         name = optString("name"),
         phoneNumber = optString("phoneNumber"),
         orderCount = optInt("orderCount"),
-        balanceDue = optLong("balanceDue")
+        balanceDue = optLong("balanceDue"),
+        whatsAppNumber = optString("whatsAppNumber"),
+        city = optString("city"),
+        address = optString("address"),
+        notes = optString("notes"),
+        photoUri = optString("photoUri")
     )
 
     private fun sampleCustomers() = listOf(

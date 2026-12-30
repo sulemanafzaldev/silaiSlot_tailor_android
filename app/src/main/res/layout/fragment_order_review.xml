@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/order_review_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/welcome_page_background"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    tools:context=".ui.main.OrderReviewFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_40sdp"
+        android:background="@color/welcome_panel_background"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/_8sdp"
+        android:paddingEnd="@dimen/_8sdp">
+        <ImageButton
+            android:id="@+id/back_button"
+            android:layout_width="@dimen/_27sdp"
+            android:layout_height="@dimen/_27sdp"
+            android:background="@drawable/bg_language_back_button"
+            android:contentDescription="@string/back_to_orders"
+            android:padding="@dimen/_6sdp"
+            android:src="@drawable/ic_language_back"
+            android:tint="@color/welcome_heading" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_7sdp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/review_order_title"
+            android:textColor="@color/welcome_heading"
+            android:textSize="@dimen/_8ssp"
+            android:textStyle="bold" />
+        <ImageButton
+            android:id="@+id/edit_order_button"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:background="@drawable/bg_language_back_button"
+            android:contentDescription="@string/review_edit_order"
+            android:padding="@dimen/_6sdp"
+            android:src="@drawable/ic_edit"
+            android:tint="@color/splash_teal" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/review_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingStart="@dimen/_7sdp"
+        android:paddingEnd="@dimen/_7sdp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/_6sdp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:background="@drawable/bg_welcome_feature_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/_7sdp">
+                <TextView
+                    android:id="@+id/customer_initials"
+                    android:layout_width="@dimen/_28sdp"
+                    android:layout_height="@dimen/_28sdp"
+                    android:background="@drawable/bg_customer_avatar_teal"
+                    android:gravity="center"
+                    android:textColor="@color/splash_teal"
+                    android:textSize="@dimen/_7ssp"
+                    android:textStyle="bold"
+                    tools:text="AK" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_5sdp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/customer_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_7ssp" android:textStyle="bold" tools:text="Ahmed Khan" />
+                    <TextView android:id="@+id/customer_phone" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" tools:text="0300-XXXXXXX" />
+                    <TextView android:id="@+id/customer_id" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_1sdp" android:background="@drawable/bg_setup_input" android:paddingHorizontal="@dimen/_4sdp" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" tools:text="Customer ID: CUS-001" />
+                </LinearLayout>
+                <TextView android:id="@+id/edit_customer_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_measurement_unselected" android:clickable="true" android:focusable="true" android:paddingHorizontal="@dimen/_5sdp" android:paddingVertical="@dimen/_2sdp" android:text="@string/review_edit_order" android:textColor="@color/splash_teal" android:textSize="@dimen/_5ssp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:background="@drawable/bg_welcome_feature_card"
+                android:orientation="vertical"
+                android:padding="@dimen/_8sdp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/order_summary_title" android:textColor="@color/welcome_heading" android:textSize="@dimen/_7ssp" android:textStyle="bold" />
+                    <TextView android:id="@+id/order_id_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_dashboard_capacity_pill" android:paddingHorizontal="@dimen/_4sdp" android:paddingVertical="@dimen/_2sdp" android:textColor="@color/splash_teal" android:textSize="@dimen/_5ssp" android:textStyle="bold" tools:text="ORD-104" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:orientation="horizontal">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/_2sdp" android:layout_weight="1" android:background="@drawable/bg_setup_input" android:orientation="vertical" android:paddingHorizontal="@dimen/_5sdp" android:paddingVertical="@dimen/_3sdp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/order_id_label" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
+                        <TextView android:id="@+id/order_id_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_6ssp" android:textStyle="bold" tools:text="ORD-104" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_2sdp" android:layout_weight="1" android:background="@drawable/bg_setup_input" android:orientation="vertical" android:paddingHorizontal="@dimen/_5sdp" android:paddingVertical="@dimen/_3sdp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/review_order_date" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
+                        <TextView android:id="@+id/order_date_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_6ssp" android:textStyle="bold" tools:text="27 Dec 2026" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:background="@drawable/bg_setup_input" android:gravity="top" android:orientation="horizontal" android:padding="@dimen/_5sdp">
+                    <ImageView android:layout_width="@dimen/_22sdp" android:layout_height="@dimen/_22sdp" android:background="@drawable/bg_language_icon_background" android:contentDescription="@null" android:padding="@dimen/_4sdp" android:src="@drawable/ic_order_hanger" android:tint="@color/splash_teal" />
+                    <TextView android:id="@+id/garment_summary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_4sdp" android:layout_weight="1" android:textColor="@color/welcome_heading" android:textSize="@dimen/_5ssp" tools:text="Shalwar Kameez&#10;Quantity: 2 · 6 Hours&#10;Price per piece: Rs. 1,500" />
+                </LinearLayout>
+                <TextView android:id="@+id/view_measurements_button" android:layout_width="match_parent" android:layout_height="@dimen/_24sdp" android:layout_marginTop="@dimen/_3sdp" android:background="@drawable/bg_setup_input" android:clickable="true" android:focusable="true" android:gravity="center" android:text="@string/view_measurements" android:textColor="@color/splash_teal" android:textSize="@dimen/_5ssp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/delivery_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:background="@drawable/bg_language_illustration"
+                android:orientation="vertical"
+                android:padding="@dimen/_7sdp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <FrameLayout android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_20sdp" android:background="@drawable/bg_welcome_brand_icon">
+                        <ImageView android:id="@+id/delivery_status_icon" android:layout_width="@dimen/_12sdp" android:layout_height="@dimen/_12sdp" android:layout_gravity="center" android:contentDescription="@null" android:src="@drawable/ic_setup_success" android:tint="@color/white" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_4sdp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/delivery_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/review_delivery_available" android:textColor="@color/splash_teal" android:textSize="@dimen/_5ssp" android:textStyle="bold" />
+                        <TextView android:id="@+id/delivery_date_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_6ssp" android:textStyle="bold" tools:text="Tuesday, 29 December 2026" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <ImageView android:layout_width="@dimen/_11sdp" android:layout_height="@dimen/_11sdp" android:contentDescription="@null" android:src="@drawable/ic_dashboard_calendar" android:tint="@color/splash_teal" />
+                    <TextView android:id="@+id/remaining_capacity_value" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_3sdp" android:layout_weight="1" android:textColor="@color/splash_teal" android:textSize="@dimen/_5ssp" tools:text="Remaining Capacity: 1 Hour" />
+                    <TextView android:id="@+id/change_date_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_welcome_feature_card" android:clickable="true" android:focusable="true" android:paddingHorizontal="@dimen/_5sdp" android:paddingVertical="@dimen/_2sdp" android:text="@string/change_date" android:textColor="@color/splash_teal" android:textSize="@dimen/_5ssp" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:background="@drawable/bg_welcome_feature_card"
+                android:orientation="vertical"
+                android:padding="@dimen/_8sdp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/payment_summary_title" android:textColor="@color/welcome_heading" android:textSize="@dimen/_7ssp" android:textStyle="bold" />
+                    <TextView android:id="@+id/payment_method_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_setup_input" android:paddingHorizontal="@dimen/_5sdp" android:paddingVertical="@dimen/_2sdp" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" tools:text="Cash" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:orientation="vertical">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/subtotal_label" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
+                        <TextView android:id="@+id/subtotal_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_5ssp" tools:text="Rs. 3,000" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/discount_label" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
+                        <TextView android:id="@+id/discount_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_5ssp" tools:text="Rs. 200" />
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="@dimen/_2sdp" android:background="@color/welcome_border" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/total_amount_label" android:textColor="@color/welcome_heading" android:textSize="@dimen/_6ssp" android:textStyle="bold" />
+                        <TextView android:id="@+id/total_amount_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/splash_teal" android:textSize="@dimen/_9ssp" android:textStyle="bold" tools:text="Rs. 2,800" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/advance_payment_label" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
+                        <TextView android:id="@+id/advance_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_5ssp" tools:text="Rs. 1,000" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/_25sdp" android:layout_marginTop="@dimen/_3sdp" android:background="@drawable/bg_dashboard_stat_delivery" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="@dimen/_5sdp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/remaining_balance_label" android:textColor="@color/dashboard_delivery_icon" android:textSize="@dimen/_5ssp" android:textStyle="bold" />
+                        <TextView android:id="@+id/remaining_balance_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dashboard_delivery_icon" android:textSize="@dimen/_7ssp" android:textStyle="bold" tools:text="Rs. 1,800" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/payment_method_label" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
+                        <TextView android:id="@+id/payment_method_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_5ssp" android:textStyle="bold" tools:text="Cash" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:background="@drawable/bg_setup_input"
+                android:orientation="vertical"
+                android:padding="@dimen/_7sdp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/review_special_instructions_title" android:textColor="@color/welcome_heading" android:textSize="@dimen/_6ssp" android:textStyle="bold" />
+                <TextView android:id="@+id/special_instructions_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" tools:text="Simple plain cotton, double stitch on front pocket, and slightly loose fitting on sleeves." />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/welcome_panel_background"
+        android:elevation="@dimen/_3sdp"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/_7sdp"
+        android:paddingTop="@dimen/_4sdp"
+        android:paddingEnd="@dimen/_7sdp"
+        android:paddingBottom="@dimen/_5sdp">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/confirm_save_button"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp"
+            android:fontFamily="@font/inter_variable"
+            android:text="@string/review_confirm_save_order"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_6ssp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/splash_teal"
+            app:cornerRadius="@dimen/_7sdp" />
+    </LinearLayout>
+</LinearLayout>

@@ -17,7 +17,6 @@ import com.bkuc.silaislottailor.MainActivity
 import com.bkuc.silaislottailor.R
 import com.bkuc.silaislottailor.data.LocalCustomerStore
 import com.bkuc.silaislottailor.data.TailorCustomer
-import com.bkuc.silaislottailor.databinding.DialogNewCustomerBinding
 import com.bkuc.silaislottailor.databinding.FragmentCustomersBinding
 import com.bkuc.silaislottailor.databinding.ItemCustomerBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -50,7 +49,7 @@ class CustomersFragment : Fragment() {
             )
             renderCustomers()
         }
-        binding.addCustomerButton.setOnClickListener { showAddCustomerDialog() }
+        binding.addCustomerButton.setOnClickListener { (activity as? MainActivity)?.showAddCustomer() }
         binding.clearSearchButton.setOnClickListener { binding.searchInput.text?.clear() }
         binding.searchInput.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
@@ -60,6 +59,11 @@ class CustomersFragment : Fragment() {
             }
             override fun afterTextChanged(s: Editable?) = Unit
         })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (_binding != null) renderCustomers()
     }
 
     private fun renderCustomers() {
@@ -168,34 +172,6 @@ class CustomersFragment : Fragment() {
             .setMessage(details)
             .setPositiveButton(R.string.cancel, null)
             .show()
-    }
-
-    private fun showAddCustomerDialog() {
-        val form = DialogNewCustomerBinding.inflate(layoutInflater)
-        val dialog = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.add_customer_title)
-            .setView(form.root)
-            .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(R.string.save_customer, null)
-            .create()
-        dialog.setOnShowListener {
-            dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val name = form.customerNameInput.text?.toString()?.trim().orEmpty()
-                val phone = form.customerPhoneInput.text?.toString()?.trim().orEmpty()
-                form.customerNameInput.error = null
-                if (name.isEmpty()) {
-                    form.customerNameInput.error = getString(R.string.customer_name_required)
-                    return@setOnClickListener
-                }
-                LocalCustomerStore.addCustomer(requireContext(), name, phone)
-                selectedFilter = CustomerFilter.ALL
-                binding.searchInput.text?.clear()
-                renderCustomers()
-                dialog.dismiss()
-                Toast.makeText(requireContext(), R.string.customer_saved, Toast.LENGTH_SHORT).show()
-            }
-        }
-        dialog.show()
     }
 
     private fun initials(name: String): String = name.trim().split(Regex("\\s+")).filter { it.isNotBlank() }

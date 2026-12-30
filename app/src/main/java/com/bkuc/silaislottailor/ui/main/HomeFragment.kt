@@ -53,7 +53,7 @@ class HomeFragment : Fragment() {
         binding.homeSettingsButton.setOnClickListener { openTab(MainTab.MORE) }
         binding.viewAllDeliveries.setOnClickListener { openTab(MainTab.ORDERS) }
         binding.addOrderAction.setOnClickListener { openTab(MainTab.ORDERS) }
-        binding.addCustomerAction.setOnClickListener { openTab(MainTab.CUSTOMERS) }
+        binding.addCustomerAction.setOnClickListener { (activity as? MainActivity)?.showAddCustomer() }
         binding.measurementsAction.setOnClickListener { openTab(MainTab.CUSTOMERS) }
         binding.addPaymentAction.setOnClickListener { openTab(MainTab.MORE) }
     }

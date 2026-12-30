@@ -23,7 +23,8 @@ data class TailorOrder(
     val estimatedWorkloadMinutes: Int = 0,
     val customerId: String = "",
     val measurementSnapshot: String = "",
-    val garments: List<OrderGarment> = emptyList()
+    val garments: List<OrderGarment> = emptyList(),
+    val createdAt: String = dueDate
 )
 
 data class OrderGarment(
@@ -115,7 +116,8 @@ object LocalOrderStore {
             estimatedWorkloadMinutes = estimatedWorkloadMinutes.coerceAtLeast(0),
             customerId = customerId,
             measurementSnapshot = measurementSnapshot,
-            garments = garments
+            garments = garments,
+            createdAt = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(java.util.Date())
         )
         saveOrders(context, listOf(order) + current)
         return order
@@ -125,6 +127,58 @@ object LocalOrderStore {
         saveOrders(context, getOrders(context).map { order ->
             if (order.id == orderId) order.copy(status = status) else order
         })
+    }
+
+    fun updateDeliveryDate(context: Context, orderId: String, dueDate: String): Boolean {
+        val orders = getOrders(context)
+        if (orders.none { it.id == orderId }) return false
+        saveOrders(context, orders.map { order ->
+            if (order.id == orderId) order.copy(dueDate = dueDate) else order
+        })
+        return true
+    }
+
+    fun recordPayment(context: Context, orderId: String, amount: Long, paymentMethod: String): Boolean {
+        if (amount <= 0) return false
+        val orders = getOrders(context)
+        val target = orders.firstOrNull { it.id == orderId } ?: return false
+        val paidAmount = amount.coerceAtMost(target.dueAmount.coerceAtLeast(0L))
+        if (paidAmount <= 0) return false
+        saveOrders(context, orders.map { order ->
+            if (order.id == orderId) order.copy(
+                advancePayment = (order.advancePayment + paidAmount).coerceAtMost(order.totalAmount),
+                dueAmount = (order.dueAmount - paidAmount).coerceAtLeast(0L),
+                paymentMethod = paymentMethod
+            ) else order
+        })
+        return true
+    }
+
+    /** Keeps legacy order screens in sync while they are being moved to Room. */
+    fun synchronizePaymentState(
+        context: Context,
+        orderId: String,
+        advancePayment: Long,
+        dueAmount: Long,
+        paymentMethod: String
+    ): Boolean {
+        val orders = getOrders(context)
+        if (orders.none { it.id == orderId }) return false
+        saveOrders(context, orders.map { order ->
+            if (order.id == orderId) order.copy(
+                advancePayment = advancePayment,
+                dueAmount = dueAmount,
+                paymentMethod = paymentMethod
+            ) else order
+        })
+        return true
+    }
+
+    fun updateOrder(context: Context, updatedOrder: TailorOrder): Boolean {
+        val orders = getOrders(context)
+        if (orders.none { it.id == updatedOrder.id }) return false
+        saveOrders(context, orders.map { order -> if (order.id == updatedOrder.id) updatedOrder else order })
+        return true
     }
 
     fun deleteOrder(context: Context, orderId: String) {
@@ -153,6 +207,7 @@ object LocalOrderStore {
                     .put("estimatedWorkloadMinutes", order.estimatedWorkloadMinutes)
                     .put("customerId", order.customerId)
                     .put("measurementSnapshot", order.measurementSnapshot)
+                    .put("createdAt", order.createdAt)
                     .put("garments", JSONArray().apply {
                         order.garments.forEach { garment ->
                             put(JSONObject()
@@ -203,7 +258,8 @@ object LocalOrderStore {
             estimatedWorkloadMinutes = optInt("estimatedWorkloadMinutes"),
             customerId = optString("customerId"),
             measurementSnapshot = optString("measurementSnapshot"),
-            garments = garments
+            garments = garments,
+            createdAt = optString("createdAt", optString("dueDate"))
         )
     }
 

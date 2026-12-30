@@ -22,10 +22,11 @@ import com.bkuc.silaislottailor.data.OrderGarment
 import com.bkuc.silaislottailor.data.SetupBackupStore
 import com.bkuc.silaislottailor.data.TailorCustomer
 import com.bkuc.silaislottailor.databinding.DialogMeasurementsBinding
-import com.bkuc.silaislottailor.databinding.DialogNewCustomerBinding
 import com.bkuc.silaislottailor.databinding.FragmentNewOrderBinding
 import com.bkuc.silaislottailor.databinding.ItemNewOrderGarmentBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import org.json.JSONArray
+import org.json.JSONObject
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -56,16 +57,18 @@ class NewOrderFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        parentFragmentManager.setFragmentResultListener(AddCustomerFragment.RESULT_KEY, viewLifecycleOwner) { _, result ->
+            val customerId = result.getString(AddCustomerFragment.RESULT_CUSTOMER_ID).orEmpty()
+            customers = LocalCustomerStore.getCustomers(requireContext())
+            selectedCustomer = customers.firstOrNull { it.id == customerId }
+            if (selectedCustomer != null) {
+                renderCustomer()
+                renderGarments()
+            }
+        }
         parentFragmentManager.setFragmentResultListener(DeliveryAvailabilityFragment.RESULT_KEY, this) { _, result ->
-            if (!result.getBoolean(DeliveryAvailabilityFragment.RESULT_ACCEPTED)) return@setFragmentResultListener
             selectedDate = result.getString(DeliveryAvailabilityFragment.RESULT_DELIVERY_DATE).orEmpty().ifBlank { selectedDate }
             binding.deliveryDateButton.text = pickerDateFormat.format(parseDate(selectedDate)?.time ?: Date())
-            val customer = selectedCustomer ?: return@setFragmentResultListener
-            val subtotal = subtotalAmount()
-            val discount = binding.discountInput.text?.toString()?.toLongOrNull() ?: 0L
-            val total = (subtotal - discount).coerceAtLeast(0L)
-            val advance = binding.advanceInput.text?.toString()?.toLongOrNull() ?: 0L
-            saveOrder(customer, subtotal, discount, total, advance)
         }
         val context = requireContext()
         customers = LocalCustomerStore.getCustomers(context)
@@ -144,29 +147,7 @@ class NewOrderFragment : Fragment() {
     }
 
     private fun addNewCustomer() {
-        val form = DialogNewCustomerBinding.inflate(layoutInflater)
-        val dialog = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.add_customer_title)
-            .setView(form.root)
-            .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(R.string.save_customer, null)
-            .create()
-        dialog.setOnShowListener {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val name = form.customerNameInput.text?.toString()?.trim().orEmpty()
-                val phone = form.customerPhoneInput.text?.toString()?.trim().orEmpty()
-                if (name.isEmpty()) {
-                    form.customerNameInput.error = getString(R.string.customer_name_required)
-                    return@setOnClickListener
-                }
-                val newCustomer = LocalCustomerStore.addCustomer(requireContext(), name, phone)
-                customers = LocalCustomerStore.getCustomers(requireContext())
-                selectedCustomer = newCustomer
-                renderCustomer()
-                dialog.dismiss()
-            }
-        }
-        dialog.show()
+        (activity as? MainActivity)?.showAddCustomer(forOrder = true)
     }
 
     private fun renderGarments() {
@@ -422,6 +403,34 @@ class NewOrderFragment : Fragment() {
         val recommendedCapacity = capacityUntil(recommended)
         val recommendedBooked = bookedWorkloadUntil(recommended)
         val args = Bundle().apply {
+            putString(OrderReviewFragment.ARG_ORDER_ID, binding.orderIdValue.text.toString())
+            putString(OrderReviewFragment.ARG_CUSTOMER_ID, customer.id)
+            putString(OrderReviewFragment.ARG_CUSTOMER_NAME, customer.name)
+            putString(OrderReviewFragment.ARG_CUSTOMER_PHONE, customer.phoneNumber)
+            putString(OrderReviewFragment.ARG_ORDER_DATE, isoDateFormat.format(Date()))
+            putString(OrderReviewFragment.ARG_DELIVERY_DATE, isoDateFormat.format(recommended.time))
+            putString(OrderReviewFragment.ARG_GARMENTS_JSON, JSONArray().apply {
+                garments.forEach { garment ->
+                    put(JSONObject()
+                        .put("name", garment.name.trim())
+                        .put("quantity", garment.quantity)
+                        .put("unitPrice", garment.unitPrice)
+                        .put("hoursPerPiece", garment.hoursPerPiece))
+                }
+            }.toString())
+            putString(OrderReviewFragment.ARG_ITEM_DESCRIPTION, garments.joinToString(", ") { "${it.quantity} ${it.name.trim()}" })
+            putInt(OrderReviewFragment.ARG_QUANTITY, garments.sumOf { it.quantity })
+            putLong(OrderReviewFragment.ARG_SUBTOTAL, subtotal)
+            putLong(OrderReviewFragment.ARG_DISCOUNT, discount)
+            putLong(OrderReviewFragment.ARG_TOTAL, total)
+            putLong(OrderReviewFragment.ARG_ADVANCE, advance)
+            putString(OrderReviewFragment.ARG_PAYMENT_METHOD, paymentMethod)
+            putString(OrderReviewFragment.ARG_PRIORITY, priority)
+            putString(OrderReviewFragment.ARG_MANUAL_SLIP, binding.manualSlipInput.text?.toString().orEmpty())
+            putString(OrderReviewFragment.ARG_SPECIAL_INSTRUCTIONS, binding.fabricDetailsInput.text?.toString()?.trim().orEmpty())
+            putInt(OrderReviewFragment.ARG_WORKLOAD_MINUTES, required)
+            putString(OrderReviewFragment.ARG_MEASUREMENT_SNAPSHOT, if (useMeasurements) savedMeasurements?.toSnapshotJson().orEmpty() else "")
+            putInt(OrderReviewFragment.ARG_REMAINING_CAPACITY, (recommendedCapacity - recommendedBooked - required).coerceAtLeast(0))
             putString(DeliveryAvailabilityFragment.ARG_ORDER_ID, binding.orderIdValue.text.toString())
             putString(DeliveryAvailabilityFragment.ARG_CUSTOMER, customer.name)
             putString(DeliveryAvailabilityFragment.ARG_GARMENT, garments.joinToString(", ") { "${it.quantity} ${it.name.trim()}" })
@@ -499,34 +508,6 @@ class NewOrderFragment : Fragment() {
             candidate.add(Calendar.DAY_OF_MONTH, 1)
         }
         return candidate
-    }
-
-    private fun saveOrder(customer: TailorCustomer, subtotal: Long, discount: Long, total: Long, advance: Long) {
-        val due = (total - advance).coerceAtLeast(0L)
-        val orderDescription = garments.joinToString(", ") { "${it.quantity} ${it.name.trim()}" }
-        LocalOrderStore.addOrder(
-            context = requireContext(),
-            customerName = customer.name,
-            phoneNumber = customer.phoneNumber,
-            itemDescription = orderDescription,
-            dueDate = selectedDate,
-            totalAmount = total,
-            dueAmount = due,
-            subtotalAmount = subtotal,
-            discountAmount = discount,
-            advancePayment = advance,
-            paymentMethod = paymentMethod,
-            priority = priority,
-            manualSlipNumber = binding.manualSlipInput.text?.toString().orEmpty(),
-            fabricDesignDetails = binding.fabricDetailsInput.text?.toString().orEmpty(),
-            estimatedWorkloadMinutes = workloadMinutes(),
-            customerId = customer.id,
-            measurementSnapshot = if (useMeasurements) savedMeasurements?.toSnapshotJson().orEmpty() else "",
-            garments = garments.map { OrderGarment(it.name.trim(), it.quantity, it.unitPrice, it.hoursPerPiece) }
-        )
-        LocalCustomerStore.recordOrder(requireContext(), customer.id, due)
-        Toast.makeText(requireContext(), R.string.order_saved, Toast.LENGTH_SHORT).show()
-        (activity as? MainActivity)?.showTab(MainTab.ORDERS)
     }
 
     private fun subtotalAmount(): Long = garments.sumOf { it.unitPrice * it.quantity }

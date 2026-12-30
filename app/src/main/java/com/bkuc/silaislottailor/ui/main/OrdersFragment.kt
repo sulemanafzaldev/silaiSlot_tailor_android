@@ -199,20 +199,7 @@ class OrdersFragment : Fragment() {
     }
 
     private fun showOrderDetails(order: TailorOrder) {
-        val details = buildString {
-            append(order.id)
-            append("\n")
-            append(order.itemDescription)
-            append("\n")
-            append(getString(R.string.order_total_amount, formatAmount(order.totalAmount)))
-            append("\n")
-            append(if (order.dueAmount == 0L) getString(R.string.order_paid) else getString(R.string.order_due_amount, formatAmount(order.dueAmount)))
-        }
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(order.customerName)
-            .setMessage(details)
-            .setPositiveButton(R.string.cancel, null)
-            .show()
+        (activity as? MainActivity)?.showOrderDetails(order.id)
     }
 
     private fun showNewOrderDialog() {
