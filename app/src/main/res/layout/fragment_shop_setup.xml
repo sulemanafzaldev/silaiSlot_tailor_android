@@ -35,7 +35,7 @@
                 android:contentDescription="@string/back_to_language"
                 android:padding="@dimen/_7sdp"
                 android:src="@drawable/ic_language_back"
-                android:tint="@color/welcome_heading" />
+                app:tint="@color/welcome_heading" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
 
             <TextView
                 android:layout_width="0dp"
@@ -44,7 +44,7 @@
                 android:gravity="center"
                 android:text="@string/shop_setup_step_count"
                 android:textColor="@color/splash_teal"
-                android:textSize="@dimen/_8ssp"
+                android:textSize="@dimen/_12ssp"
                 android:textStyle="bold" />
 
             <FrameLayout
@@ -101,7 +101,7 @@
             android:layout_marginTop="@dimen/_9sdp"
             android:text="@string/shop_setup_title"
             android:textColor="@color/welcome_heading"
-            android:textSize="@dimen/_15ssp"
+            android:textSize="@dimen/_14ssp"
             android:textStyle="bold" />
 
         <TextView
@@ -110,7 +110,7 @@
             android:layout_marginTop="@dimen/_2sdp"
             android:text="@string/shop_setup_subtitle"
             android:textColor="@color/welcome_secondary_text"
-            android:textSize="@dimen/_8ssp" />
+            android:textSize="@dimen/_10ssp" />
 
         <FrameLayout
             android:id="@+id/shop_logo_picker"
@@ -120,7 +120,7 @@
             android:layout_marginTop="@dimen/_10sdp"
             android:clickable="true"
             android:contentDescription="@string/shop_logo_picker_description"
-            android:focusable="true">
+            android:focusable="true" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height">
 
             <ImageView
                 android:id="@+id/shop_logo_image"
@@ -145,7 +145,7 @@
                     android:layout_gravity="center"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_shop_camera"
-                    android:tint="@color/white" />
+                    app:tint="@color/white" />
             </FrameLayout>
         </FrameLayout>
 
@@ -156,7 +156,7 @@
             android:layout_marginTop="@dimen/_2sdp"
             android:text="@string/add_shop_logo"
             android:textColor="@color/splash_teal"
-            android:textSize="@dimen/_8ssp" />
+            android:textSize="@dimen/_10ssp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -171,7 +171,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/shop_information_title"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_9ssp"
+                android:textSize="@dimen/_12ssp"
                 android:textStyle="bold" />
 
             <TextView
@@ -180,7 +180,7 @@
                 android:layout_marginTop="@dimen/_6sdp"
                 android:text="@string/shop_name_label"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_8ssp" />
+                android:textSize="@dimen/_10ssp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -197,7 +197,7 @@
                     android:layout_height="@dimen/_14sdp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_shop_store"
-                    android:tint="@color/welcome_heading" />
+                    app:tint="@color/welcome_heading" />
 
                 <EditText
                     android:id="@+id/shop_name_input"
@@ -213,7 +213,7 @@
                     android:padding="0dp"
                     android:textColor="@color/welcome_heading"
                     android:textColorHint="@color/welcome_secondary_text"
-                    android:textSize="@dimen/_8ssp" />
+                    android:textSize="@dimen/_12ssp" android:minHeight="@dimen/control_min_height" />
             </LinearLayout>
 
             <TextView
@@ -222,7 +222,7 @@
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/owner_name_label"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_8ssp" />
+                android:textSize="@dimen/_10ssp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -239,7 +239,7 @@
                     android:layout_height="@dimen/_14sdp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_shop_owner"
-                    android:tint="@color/welcome_heading" />
+                    app:tint="@color/welcome_heading" />
 
                 <EditText
                     android:id="@+id/owner_name_input"
@@ -255,7 +255,7 @@
                     android:padding="0dp"
                     android:textColor="@color/welcome_heading"
                     android:textColorHint="@color/welcome_secondary_text"
-                    android:textSize="@dimen/_8ssp" />
+                    android:textSize="@dimen/_12ssp" android:minHeight="@dimen/control_min_height" />
             </LinearLayout>
 
             <TextView
@@ -264,7 +264,7 @@
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/phone_number_label"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_8ssp" />
+                android:textSize="@dimen/_10ssp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -281,7 +281,7 @@
                     android:layout_height="@dimen/_14sdp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_shop_phone"
-                    android:tint="@color/welcome_heading" />
+                    app:tint="@color/welcome_heading" />
 
                 <TextView
                     android:id="@+id/phone_country_code"
@@ -290,7 +290,7 @@
                     android:layout_marginStart="@dimen/_5sdp"
                     android:text="+92"
                     android:textColor="@color/welcome_heading"
-                    android:textSize="@dimen/_8ssp" />
+                    android:textSize="@dimen/_10ssp" />
 
                 <View
                     android:layout_width="@dimen/_1sdp"
@@ -312,7 +312,7 @@
                     android:padding="0dp"
                     android:textColor="@color/welcome_heading"
                     android:textColorHint="@color/welcome_secondary_text"
-                    android:textSize="@dimen/_8ssp" />
+                    android:textSize="@dimen/_12ssp" android:minHeight="@dimen/control_min_height" />
             </LinearLayout>
 
             <TextView
@@ -321,7 +321,7 @@
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/shop_address_label"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_8ssp" />
+                android:textSize="@dimen/_10ssp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -338,7 +338,7 @@
                     android:layout_height="@dimen/_14sdp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_shop_location"
-                    android:tint="@color/welcome_heading" />
+                    app:tint="@color/welcome_heading" />
 
                 <EditText
                     android:id="@+id/shop_address_input"
@@ -355,7 +355,7 @@
                     android:padding="0dp"
                     android:textColor="@color/welcome_heading"
                     android:textColorHint="@color/welcome_secondary_text"
-                    android:textSize="@dimen/_8ssp" />
+                    android:textSize="@dimen/_12ssp" android:minHeight="@dimen/control_min_height" />
             </LinearLayout>
         </LinearLayout>
 
@@ -372,7 +372,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/business_preferences_title"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_9ssp"
+                android:textSize="@dimen/_12ssp"
                 android:textStyle="bold" />
 
             <TextView
@@ -381,7 +381,7 @@
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/currency_label"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_8ssp" />
+                android:textSize="@dimen/_10ssp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -398,7 +398,7 @@
                     android:layout_height="@dimen/_14sdp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_welcome_payment"
-                    android:tint="@color/welcome_heading" />
+                    app:tint="@color/welcome_heading" />
 
                 <Spinner
                     android:id="@+id/currency_spinner"
@@ -414,7 +414,7 @@
                     android:layout_height="@dimen/_14sdp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_setup_chevron_down"
-                    android:tint="@color/welcome_secondary_text" />
+                    app:tint="@color/welcome_secondary_text" />
             </LinearLayout>
 
             <TextView
@@ -423,7 +423,7 @@
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/measurement_unit_label"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_8ssp" />
+                android:textSize="@dimen/_10ssp" />
 
             <LinearLayout
                 android:id="@+id/measurement_unit_selector"
@@ -445,8 +445,8 @@
                     android:gravity="center"
                     android:text="@string/inches_unit"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_8ssp"
-                    android:textStyle="bold" />
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
 
                 <TextView
                     android:id="@+id/unit_centimeters_button"
@@ -459,7 +459,7 @@
                     android:gravity="center"
                     android:text="@string/centimeters_unit"
                     android:textColor="@color/welcome_heading"
-                    android:textSize="@dimen/_8ssp" />
+                    android:textSize="@dimen/_10ssp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
             </LinearLayout>
 
             <TextView
@@ -468,7 +468,7 @@
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/time_zone_label"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_8ssp" />
+                android:textSize="@dimen/_10ssp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -485,7 +485,7 @@
                     android:layout_height="@dimen/_14sdp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_shop_clock"
-                    android:tint="@color/welcome_heading" />
+                    app:tint="@color/welcome_heading" />
 
                 <Spinner
                     android:id="@+id/time_zone_spinner"
@@ -501,20 +501,20 @@
                     android:layout_height="@dimen/_14sdp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_setup_chevron_down"
-                    android:tint="@color/welcome_secondary_text" />
+                    app:tint="@color/welcome_secondary_text" />
             </LinearLayout>
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
+        <com.google.android.material.button.MaterialButton style="@style/Widget.SilaiSlot.PrimaryButton"
             android:id="@+id/save_continue_button"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_40sdp"
+            android:layout_height="@dimen/button_height"
             android:layout_marginTop="@dimen/_8sdp"
             android:fontFamily="@font/inter_variable"
             android:text="@string/save_continue"
             android:textAllCaps="false"
             android:textColor="@color/white"
-            android:textSize="@dimen/_9ssp"
+            android:textSize="@dimen/_12ssp"
             android:textStyle="bold"
             app:backgroundTint="@color/splash_teal"
             app:cornerRadius="@dimen/_10sdp"
@@ -537,7 +537,7 @@
                 android:layout_height="@dimen/_10sdp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_welcome_shield"
-                android:tint="@color/splash_teal" />
+                app:tint="@color/splash_teal" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -545,7 +545,7 @@
                 android:layout_marginStart="@dimen/_3sdp"
                 android:text="@string/device_local_storage_note"
                 android:textColor="@color/welcome_secondary_text"
-                android:textSize="@dimen/_7ssp" />
+                android:textSize="@dimen/_12ssp" />
         </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

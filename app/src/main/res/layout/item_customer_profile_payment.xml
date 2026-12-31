@@ -40,7 +40,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_6ssp"
+                android:textSize="@dimen/_10ssp"
                 android:textStyle="bold"
                 tools:text="Cash · ORD-104" />
 
@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_1sdp"
                 android:textColor="@color/welcome_secondary_text"
-                android:textSize="@dimen/_4ssp"
+                android:textSize="@dimen/_10ssp"
                 tools:text="28 Dec 2026" />
         </LinearLayout>
 
@@ -59,7 +59,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/splash_teal"
-            android:textSize="@dimen/_6ssp"
+            android:textSize="@dimen/_10ssp"
             android:textStyle="bold"
             tools:text="Rs. 1,000" />
     </LinearLayout>

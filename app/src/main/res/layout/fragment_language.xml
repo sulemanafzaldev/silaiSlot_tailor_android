@@ -30,7 +30,7 @@
             android:contentDescription="@string/back_to_welcome"
             android:padding="@dimen/_8sdp"
             android:src="@drawable/ic_language_back"
-            android:tint="@color/welcome_heading" />
+            app:tint="@color/welcome_heading" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
 
         <TextView
             android:layout_width="0dp"
@@ -39,7 +39,7 @@
             android:gravity="center"
             android:text="@string/setup_step_count"
             android:textColor="@color/splash_teal"
-            android:textSize="@dimen/_9ssp"
+            android:textSize="@dimen/_12ssp"
             android:textStyle="bold" />
 
         <FrameLayout
@@ -134,7 +134,7 @@
                 android:gravity="center"
                 android:text="@string/choose_language"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_16ssp"
+                android:textSize="@dimen/_14ssp"
                 android:textStyle="bold" />
 
             <TextView
@@ -146,7 +146,7 @@
                 android:text="@string/choose_language_urdu"
                 android:textColor="@color/splash_teal"
                 android:textDirection="rtl"
-                android:textSize="@dimen/_13ssp" />
+                android:textSize="@dimen/_12ssp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -155,7 +155,7 @@
                 android:gravity="center"
                 android:text="@string/choose_language_hint"
                 android:textColor="@color/welcome_secondary_text"
-                android:textSize="@dimen/_9ssp" />
+                android:textSize="@dimen/_10ssp" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/english_card"
@@ -169,7 +169,7 @@
                 app:cardElevation="0dp"
                 app:cardUseCompatPadding="false"
                 app:strokeColor="@color/language_selected_border"
-                app:strokeWidth="@dimen/_1sdp">
+                app:strokeWidth="@dimen/_1sdp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -190,7 +190,7 @@
                             android:layout_gravity="center"
                             android:contentDescription="@null"
                             android:src="@drawable/ic_language_english"
-                            android:tint="@color/language_icon_tint" />
+                            app:tint="@color/language_icon_tint" />
                     </FrameLayout>
 
                     <LinearLayout
@@ -206,7 +206,7 @@
                             android:fontFamily="@font/inter_variable"
                             android:text="@string/language_english"
                             android:textColor="@color/welcome_heading"
-                            android:textSize="@dimen/_11ssp"
+                            android:textSize="@dimen/_14ssp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -215,7 +215,7 @@
                             android:layout_marginTop="@dimen/_1sdp"
                             android:text="@string/language_english_native"
                             android:textColor="@color/welcome_secondary_text"
-                            android:textSize="@dimen/_8ssp" />
+                            android:textSize="@dimen/_10ssp" />
                     </LinearLayout>
 
                     <ImageView
@@ -239,7 +239,7 @@
                 app:cardElevation="0dp"
                 app:cardUseCompatPadding="false"
                 app:strokeColor="@color/language_unselected_border"
-                app:strokeWidth="@dimen/_1sdp">
+                app:strokeWidth="@dimen/_1sdp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -260,7 +260,7 @@
                             android:layout_gravity="center"
                             android:contentDescription="@null"
                             android:src="@drawable/ic_language_globe"
-                            android:tint="@color/language_icon_tint" />
+                            app:tint="@color/language_icon_tint" />
                     </FrameLayout>
 
                     <LinearLayout
@@ -277,7 +277,7 @@
                             android:fontFamily="@font/noto_nastaliq_urdu_regular"
                             android:textColor="@color/welcome_heading"
                             android:textDirection="rtl"
-                            android:textSize="@dimen/_11ssp"
+                            android:textSize="@dimen/_14ssp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -286,7 +286,7 @@
                             android:layout_marginTop="@dimen/_1sdp"
                             android:text="@string/language_urdu_native"
                             android:textColor="@color/welcome_secondary_text"
-                            android:textSize="@dimen/_8ssp" />
+                            android:textSize="@dimen/_10ssp" />
                     </LinearLayout>
 
                     <ImageView
@@ -305,19 +305,19 @@
                 android:gravity="center"
                 android:text="@string/language_change_hint"
                 android:textColor="@color/welcome_secondary_text"
-                android:textSize="@dimen/_8ssp" />
+                android:textSize="@dimen/_10ssp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <com.google.android.material.button.MaterialButton
+    <com.google.android.material.button.MaterialButton style="@style/Widget.SilaiSlot.PrimaryButton"
         android:id="@+id/continue_button"
         android:layout_width="0dp"
-        android:layout_height="@dimen/_44sdp"
+        android:layout_height="@dimen/button_height"
         android:fontFamily="@font/inter_variable"
         android:text="@string/continue_setup"
         android:textAllCaps="false"
         android:textColor="@color/white"
-        android:textSize="@dimen/_10ssp"
+        android:textSize="@dimen/_12ssp"
         android:textStyle="bold"
         app:backgroundTint="@color/splash_teal"
         app:cornerRadius="@dimen/_11sdp"

@@ -12,7 +12,7 @@
     app:cardCornerRadius="@dimen/_6sdp"
     app:cardElevation="0dp"
     app:strokeColor="@color/welcome_border"
-    app:strokeWidth="@dimen/_1sdp">
+    app:strokeWidth="@dimen/_1sdp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -32,7 +32,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_6ssp"
+                android:textSize="@dimen/_10ssp"
                 android:textStyle="bold"
                 tools:text="ORD-104" />
 
@@ -46,7 +46,7 @@
                 android:paddingEnd="@dimen/_3sdp"
                 android:paddingBottom="@dimen/_1sdp"
                 android:textColor="@color/splash_teal"
-                android:textSize="@dimen/_4ssp"
+                android:textSize="@dimen/_10ssp"
                 tools:text="Stitching" />
         </LinearLayout>
 
@@ -58,7 +58,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="@color/welcome_secondary_text"
-            android:textSize="@dimen/_5ssp"
+            android:textSize="@dimen/_9ssp"
             tools:text="2 Shalwar Kameez · Due 29 Dec 2026" />
 
         <LinearLayout
@@ -73,7 +73,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:textColor="@color/welcome_secondary_text"
-                android:textSize="@dimen/_5ssp"
+                android:textSize="@dimen/_9ssp"
                 tools:text="Total Rs. 3,000" />
 
             <TextView
@@ -81,7 +81,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/feature_payments_icon"
-                android:textSize="@dimen/_5ssp"
+                android:textSize="@dimen/_9ssp"
                 tools:text="Rs. 1,800 due" />
         </LinearLayout>
     </LinearLayout>

@@ -355,6 +355,7 @@
     <string name="custom_garment_name_too_long">Garment name must be 40 characters or less.</string>
     <string name="custom_garment_duplicate">This garment is already listed.</string>
     <string name="garment_option_required">Choose a garment to continue.</string>
+    <string name="garment_selected_checkmark">✓</string>
     <string name="customer_measurement_input_title">Add Measurements</string>
     <string name="customer_measurement_edit_title">Edit Measurements</string>
     <string name="customer_record_order_status">%1$s · %2$s</string>

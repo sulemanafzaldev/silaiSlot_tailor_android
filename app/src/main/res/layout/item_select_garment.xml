@@ -12,7 +12,7 @@
     app:cardCornerRadius="@dimen/_6sdp"
     app:cardElevation="0dp"
     app:strokeColor="@color/welcome_border"
-    app:strokeWidth="@dimen/_1sdp">
+    app:strokeWidth="@dimen/_1sdp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height">
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -45,7 +45,7 @@
                 android:gravity="center"
                 android:maxLines="2"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_5ssp" />
+                android:textSize="@dimen/_9ssp" />
         </LinearLayout>
 
         <TextView
@@ -56,9 +56,9 @@
             android:layout_margin="@dimen/_3sdp"
             android:background="@drawable/bg_garment_selected_check"
             android:gravity="center"
-            android:text="✓"
+            android:text="@string/garment_selected_checkmark"
             android:textColor="@color/white"
-            android:textSize="@dimen/_5ssp"
+            android:textSize="@dimen/_9ssp"
             android:textStyle="bold"
             android:visibility="gone" />
     </FrameLayout>

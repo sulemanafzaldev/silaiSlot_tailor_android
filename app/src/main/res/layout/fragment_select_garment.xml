@@ -11,22 +11,22 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_39sdp"
+        android:layout_height="@dimen/_56sdp"
         android:background="@color/welcome_panel_background"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="@dimen/_6sdp"
-        android:paddingEnd="@dimen/_6sdp">
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding">
 
         <ImageButton
             android:id="@+id/back_button"
-            android:layout_width="@dimen/_25sdp"
-            android:layout_height="@dimen/_25sdp"
+            android:layout_width="@dimen/control_min_height"
+            android:layout_height="@dimen/control_min_height"
             android:background="@drawable/bg_language_back_button"
             android:contentDescription="@string/back_to_customers"
             android:padding="@dimen/_5sdp"
             android:src="@drawable/ic_language_back"
-            app:tint="@color/welcome_heading" />
+            app:tint="@color/welcome_heading" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
 
         <TextView
             android:layout_width="0dp"
@@ -35,12 +35,12 @@
             android:gravity="center"
             android:text="@string/add_measurements"
             android:textColor="@color/welcome_heading"
-            android:textSize="@dimen/_7ssp"
+            android:textSize="@dimen/_14ssp"
             android:textStyle="bold" />
 
         <View
-            android:layout_width="@dimen/_25sdp"
-            android:layout_height="@dimen/_25sdp" />
+            android:layout_width="@dimen/control_min_height"
+            android:layout_height="@dimen/control_min_height" />
     </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -49,10 +49,10 @@
         android:layout_weight="1"
         android:clipToPadding="false"
         android:fillViewport="true"
-        android:paddingStart="@dimen/_6sdp"
-        android:paddingTop="@dimen/_4sdp"
-        android:paddingEnd="@dimen/_6sdp"
-        android:paddingBottom="@dimen/_4sdp">
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/spacing_8"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/spacing_8">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -83,7 +83,7 @@
                         android:background="@drawable/bg_customer_avatar_teal"
                         android:gravity="center"
                         android:textColor="@color/splash_teal"
-                        android:textSize="@dimen/_6ssp"
+                        android:textSize="@dimen/_10ssp"
                         android:textStyle="bold"
                         tools:text="AK" />
 
@@ -101,7 +101,7 @@
                             android:ellipsize="end"
                             android:maxLines="1"
                             android:textColor="@color/welcome_heading"
-                            android:textSize="@dimen/_6ssp"
+                            android:textSize="@dimen/_10ssp"
                             android:textStyle="bold"
                             tools:text="Ahmed Khan" />
 
@@ -110,7 +110,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:textColor="@color/welcome_secondary_text"
-                            android:textSize="@dimen/_4ssp"
+                            android:textSize="@dimen/_10ssp"
                             tools:text="Customer ID: CUS-001" />
                     </LinearLayout>
 
@@ -124,7 +124,7 @@
                         android:paddingEnd="@dimen/_3sdp"
                         android:paddingBottom="@dimen/_1sdp"
                         android:textColor="@color/splash_teal"
-                        android:textSize="@dimen/_4ssp"
+                        android:textSize="@dimen/_12ssp"
                         android:textStyle="bold"
                         tools:text="Active" />
                 </LinearLayout>
@@ -136,7 +136,7 @@
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/select_garment_title"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_8ssp"
+                android:textSize="@dimen/_14ssp"
                 android:textStyle="bold" />
 
             <TextView
@@ -145,7 +145,7 @@
                 android:layout_marginTop="@dimen/_1sdp"
                 android:text="@string/select_garment_subtitle"
                 android:textColor="@color/welcome_secondary_text"
-                android:textSize="@dimen/_5ssp" />
+                android:textSize="@dimen/_9ssp" />
 
             <LinearLayout
                 android:id="@+id/garment_options_grid"
@@ -157,7 +157,7 @@
             <TextView
                 android:id="@+id/add_custom_garment_button"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_28sdp"
+                android:layout_height="@dimen/control_min_height"
                 android:layout_marginTop="@dimen/_1sdp"
                 android:background="@drawable/bg_garment_custom_button"
                 android:clickable="true"
@@ -165,15 +165,15 @@
                 android:gravity="center"
                 android:text="@string/add_custom_garment"
                 android:textColor="@color/splash_teal"
-                android:textSize="@dimen/_5ssp"
-                android:textStyle="bold" />
+                android:textSize="@dimen/_9ssp"
+                android:textStyle="bold" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <com.google.android.material.button.MaterialButton
+    <com.google.android.material.button.MaterialButton style="@style/Widget.SilaiSlot.PrimaryButton"
         android:id="@+id/continue_button"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_30sdp"
+        android:layout_height="@dimen/button_height"
         android:layout_marginStart="@dimen/_6sdp"
         android:layout_marginEnd="@dimen/_6sdp"
         android:layout_marginBottom="@dimen/_5sdp"
@@ -181,7 +181,7 @@
         android:text="@string/continue_to_measurements"
         android:textAllCaps="false"
         android:textColor="@color/white"
-        android:textSize="@dimen/_5ssp"
+        android:textSize="@dimen/_9ssp"
         android:textStyle="bold"
         app:backgroundTint="@color/splash_teal"
         app:cornerRadius="@dimen/_7sdp"
@@ -189,5 +189,5 @@
         app:iconGravity="textEnd"
         app:iconPadding="@dimen/_3sdp"
         app:iconSize="@dimen/_10sdp"
-        app:iconTint="@color/white" />
+        app:iconTint="@color/white" android:minHeight="@dimen/control_min_height" />
 </LinearLayout>

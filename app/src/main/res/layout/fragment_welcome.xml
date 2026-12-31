@@ -49,7 +49,7 @@
                 android:fontFamily="@font/inter_variable"
                 android:text="@string/brand_name"
                 android:textColor="@color/welcome_heading"
-                android:textSize="@dimen/_15ssp"
+                android:textSize="@dimen/_12ssp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -69,7 +69,7 @@
             android:gravity="center"
             android:text="@string/welcome_title"
             android:textColor="@color/welcome_heading"
-            android:textSize="@dimen/_18ssp"
+            android:textSize="@dimen/_14ssp"
             android:textStyle="bold" />
 
         <TextView
@@ -79,7 +79,7 @@
             android:gravity="center"
             android:text="@string/welcome_subtitle"
             android:textColor="@color/welcome_secondary_text"
-            android:textSize="@dimen/_11ssp" />
+            android:textSize="@dimen/_14ssp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -109,7 +109,7 @@
                         android:layout_gravity="center"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_welcome_scissors"
-                        android:tint="@color/feature_orders_icon" />
+                        app:tint="@color/feature_orders_icon" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -124,7 +124,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/feature_orders_title"
                         android:textColor="@color/welcome_heading"
-                        android:textSize="@dimen/_12ssp"
+                        android:textSize="@dimen/_9ssp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -133,7 +133,7 @@
                         android:layout_marginTop="@dimen/_1sdp"
                         android:text="@string/feature_orders_description"
                         android:textColor="@color/welcome_secondary_text"
-                        android:textSize="@dimen/_9ssp" />
+                        android:textSize="@dimen/_10ssp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -159,7 +159,7 @@
                         android:layout_gravity="center"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_welcome_ruler"
-                        android:tint="@color/feature_measurements_icon" />
+                        app:tint="@color/feature_measurements_icon" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -174,7 +174,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/feature_measurements_title"
                         android:textColor="@color/welcome_heading"
-                        android:textSize="@dimen/_12ssp"
+                        android:textSize="@dimen/_9ssp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -183,7 +183,7 @@
                         android:layout_marginTop="@dimen/_1sdp"
                         android:text="@string/feature_measurements_description"
                         android:textColor="@color/welcome_secondary_text"
-                        android:textSize="@dimen/_9ssp" />
+                        android:textSize="@dimen/_10ssp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -209,7 +209,7 @@
                         android:layout_gravity="center"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_welcome_calendar"
-                        android:tint="@color/feature_delivery_icon" />
+                        app:tint="@color/feature_delivery_icon" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -224,7 +224,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/feature_delivery_title"
                         android:textColor="@color/welcome_heading"
-                        android:textSize="@dimen/_12ssp"
+                        android:textSize="@dimen/_9ssp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -233,7 +233,7 @@
                         android:layout_marginTop="@dimen/_1sdp"
                         android:text="@string/feature_delivery_description"
                         android:textColor="@color/welcome_secondary_text"
-                        android:textSize="@dimen/_9ssp" />
+                        android:textSize="@dimen/_10ssp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -258,7 +258,7 @@
                         android:layout_gravity="center"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_welcome_payment"
-                        android:tint="@color/feature_payments_icon" />
+                        app:tint="@color/feature_payments_icon" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -273,7 +273,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/feature_payments_title"
                         android:textColor="@color/welcome_heading"
-                        android:textSize="@dimen/_12ssp"
+                        android:textSize="@dimen/_9ssp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -282,12 +282,12 @@
                         android:layout_marginTop="@dimen/_1sdp"
                         android:text="@string/feature_payments_description"
                         android:textColor="@color/welcome_secondary_text"
-                        android:textSize="@dimen/_9ssp" />
+                        android:textSize="@dimen/_10ssp" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
+        <com.google.android.material.button.MaterialButton style="@style/Widget.SilaiSlot.PrimaryButton"
             android:id="@+id/get_started_button"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
@@ -296,7 +296,7 @@
             android:text="@string/get_started"
             android:textAllCaps="false"
             android:textColor="@color/white"
-            android:textSize="@dimen/_12ssp"
+            android:textSize="@dimen/_9ssp"
             android:textStyle="bold"
             app:backgroundTint="@color/splash_teal"
             app:cornerRadius="@dimen/_13sdp"
@@ -304,7 +304,7 @@
             app:iconGravity="textEnd"
             app:iconPadding="@dimen/_8sdp"
             app:iconSize="@dimen/_18sdp"
-            app:iconTint="@color/white" />
+            app:iconTint="@color/white" android:minHeight="@dimen/control_min_height" />
 
         <TextView
             android:id="@+id/restore_backup_button"
@@ -321,8 +321,8 @@
             android:paddingBottom="@dimen/_5sdp"
             android:text="@string/restore_existing_backup"
             android:textColor="@color/splash_teal"
-            android:textSize="@dimen/_11ssp"
-            android:textStyle="bold" />
+            android:textSize="@dimen/_14ssp"
+            android:textStyle="bold" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -337,7 +337,7 @@
                 android:layout_height="@dimen/_12sdp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_welcome_shield"
-                android:tint="@color/splash_teal" />
+                app:tint="@color/splash_teal" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -345,7 +345,7 @@
                 android:layout_marginStart="@dimen/_4sdp"
                 android:text="@string/offline_no_account"
                 android:textColor="@color/welcome_secondary_text"
-                android:textSize="@dimen/_9ssp" />
+                android:textSize="@dimen/_10ssp" />
         </LinearLayout>
 
     </LinearLayout>

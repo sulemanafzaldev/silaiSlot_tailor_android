@@ -15,7 +15,7 @@
         android:paddingHorizontal="@dimen/_7sdp"
         android:textColor="@color/welcome_heading"
         android:textColorHint="@color/welcome_secondary_text"
-        android:textSize="@dimen/_7ssp" />
+        android:textSize="@dimen/_12ssp" android:minHeight="@dimen/control_min_height" />
 
     <EditText
         android:id="@+id/garment_details_input"
@@ -29,7 +29,7 @@
         android:padding="@dimen/_7sdp"
         android:textColor="@color/welcome_heading"
         android:textColorHint="@color/welcome_secondary_text"
-        android:textSize="@dimen/_7ssp" />
+        android:textSize="@dimen/_12ssp" android:minHeight="@dimen/control_min_height" />
 
     <EditText
         android:id="@+id/special_instructions_input"
@@ -43,5 +43,5 @@
         android:padding="@dimen/_7sdp"
         android:textColor="@color/welcome_heading"
         android:textColorHint="@color/welcome_secondary_text"
-        android:textSize="@dimen/_7ssp" />
+        android:textSize="@dimen/_12ssp" android:minHeight="@dimen/control_min_height" />
 </LinearLayout>

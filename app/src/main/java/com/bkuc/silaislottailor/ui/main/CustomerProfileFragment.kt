@@ -25,6 +25,7 @@ import com.bkuc.silaislottailor.MainActivity
 import com.bkuc.silaislottailor.R
 import com.bkuc.silaislottailor.data.CustomerMeasurements
 import com.bkuc.silaislottailor.data.LocalOrderStore
+import com.bkuc.silaislottailor.data.SetupBackupStore
 import com.bkuc.silaislottailor.data.database.CustomerEntity
 import com.bkuc.silaislottailor.data.database.MeasurementEntity
 import com.bkuc.silaislottailor.data.database.OrderEntity
@@ -502,9 +503,17 @@ class CustomerProfileFragment : Fragment() {
         )
     }.getOrNull()
 
-    private fun measurementUnit(): String = (viewModel.state.value as? CustomerProfileState.Ready)
-        ?.profile?.measurements?.firstOrNull()?.measurementUnit?.ifBlank { DEFAULT_MEASUREMENT_UNIT }
-        ?: DEFAULT_MEASUREMENT_UNIT
+    private fun measurementUnit(): String {
+        val storedUnit = (viewModel.state.value as? CustomerProfileState.Ready)
+            ?.profile?.measurements?.firstOrNull()?.measurementUnit
+            ?.takeIf(String::isNotBlank)
+        if (storedUnit != null) return storedUnit
+        return SetupBackupStore.savedSetup(requireContext())
+            ?.optString("measurementUnit")
+            ?.lowercase(Locale.ROOT)
+            ?.takeIf { it == "inches" || it == "centimeters" }
+            ?: DEFAULT_MEASUREMENT_UNIT
+    }
 
     private fun methodLabel(method: String): String = getString(
         when (method) {
@@ -541,6 +550,18 @@ class CustomerProfileFragment : Fragment() {
 
     private fun garmentLabel(type: String): String {
         if (type == LEGACY_GENERAL_TYPE || type.isBlank()) return getString(R.string.customer_measurement_generic)
+        val builtInLabel = when (type.uppercase(Locale.ROOT)) {
+            "SHALWAR_KAMEEZ" -> R.string.garment_shalwar_kameez
+            "PANT_SHIRT" -> R.string.garment_pant_shirt
+            "KURTA" -> R.string.garment_kurta
+            "WAISTCOAT" -> R.string.garment_waistcoat
+            "SHIRT" -> R.string.garment_shirt
+            "TROUSER" -> R.string.garment_trouser
+            "COAT_BLAZER" -> R.string.garment_coat_blazer
+            "SHERWANI" -> R.string.garment_sherwani
+            else -> null
+        }
+        if (builtInLabel != null) return getString(builtInLabel)
         return type.replace('_', ' ').lowercase(Locale.getDefault()).split(Regex("\\s+")).joinToString(" ") { word ->
             word.replaceFirstChar { it.uppercase(Locale.getDefault()) }
         }

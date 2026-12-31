@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -7,28 +7,28 @@
     android:orientation="vertical"
     android:padding="@dimen/_6sdp">
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/_27sdp" android:gravity="center_vertical" android:orientation="horizontal">
-        <EditText android:id="@+id/garment_name_input" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:hint="@string/garment_name_hint" android:inputType="textCapWords" android:maxLines="1" android:textColor="@color/welcome_heading" android:textSize="@dimen/_7ssp" tools:text="Shalwar Kameez" />
-        <ImageButton android:id="@+id/remove_garment_button" android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_24sdp" android:background="@android:color/transparent" android:contentDescription="@string/remove_garment" android:padding="@dimen/_5sdp" android:src="@drawable/ic_new_order_remove" android:tint="@color/welcome_secondary_text" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/control_min_height" android:gravity="center_vertical" android:orientation="horizontal">
+        <EditText android:id="@+id/garment_name_input" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:hint="@string/garment_name_hint" android:inputType="textCapWords" android:maxLines="1" android:textColor="@color/welcome_heading" android:textSize="@dimen/_12ssp" tools:text="Shalwar Kameez" android:minHeight="@dimen/control_min_height" />
+        <ImageButton android:id="@+id/remove_garment_button" android:layout_width="@dimen/control_min_height" android:layout_height="@dimen/control_min_height" android:background="@android:color/transparent" android:contentDescription="@string/remove_garment" android:padding="@dimen/_5sdp" android:src="@drawable/ic_new_order_remove" app:tint="@color/welcome_secondary_text" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
     </LinearLayout>
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:gravity="center_vertical" android:orientation="horizontal">
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/quantity_label" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
-            <LinearLayout android:layout_width="@dimen/_76sdp" android:layout_height="@dimen/_25sdp" android:layout_marginTop="@dimen/_2sdp" android:background="@drawable/bg_welcome_feature_card" android:gravity="center" android:orientation="horizontal">
-                <TextView android:id="@+id/quantity_minus_button" android:layout_width="@dimen/_23sdp" android:layout_height="match_parent" android:clickable="true" android:focusable="true" android:gravity="center" android:text="−" android:textColor="@color/splash_teal" android:textSize="@dimen/_9ssp" />
-                <TextView android:id="@+id/quantity_value" android:layout_width="@dimen/_26sdp" android:layout_height="match_parent" android:gravity="center" android:textColor="@color/welcome_heading" android:textSize="@dimen/_7ssp" android:textStyle="bold" tools:text="2" />
-                <TextView android:id="@+id/quantity_plus_button" android:layout_width="@dimen/_23sdp" android:layout_height="match_parent" android:clickable="true" android:focusable="true" android:gravity="center" android:text="+" android:textColor="@color/splash_teal" android:textSize="@dimen/_9ssp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/quantity_label" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_9ssp" />
+            <LinearLayout android:layout_width="@dimen/_128sdp" android:layout_height="@dimen/control_min_height" android:layout_marginTop="@dimen/_2sdp" android:background="@drawable/bg_welcome_feature_card" android:gravity="center" android:orientation="horizontal">
+                <TextView android:id="@+id/quantity_minus_button" android:layout_width="@dimen/_48sdp" android:layout_height="match_parent" android:clickable="true" android:focusable="true" android:gravity="center" android:text="−" android:textColor="@color/splash_teal" android:textSize="@dimen/_10ssp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
+                <TextView android:id="@+id/quantity_value" android:layout_width="@dimen/_26sdp" android:layout_height="match_parent" android:gravity="center" android:textColor="@color/welcome_heading" android:textSize="@dimen/_12ssp" android:textStyle="bold" tools:text="2" />
+                <TextView android:id="@+id/quantity_plus_button" android:layout_width="@dimen/_48sdp" android:layout_height="match_parent" android:clickable="true" android:focusable="true" android:gravity="center" android:text="+" android:textColor="@color/splash_teal" android:textSize="@dimen/_10ssp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
             </LinearLayout>
         </LinearLayout>
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_7sdp" android:layout_weight="1" android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/unit_price_label" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
-            <EditText android:id="@+id/unit_price_input" android:layout_width="match_parent" android:layout_height="@dimen/_25sdp" android:layout_marginTop="@dimen/_2sdp" android:background="@drawable/bg_welcome_feature_card" android:gravity="center_vertical|start" android:inputType="number" android:paddingStart="@dimen/_6sdp" android:paddingEnd="@dimen/_4sdp" android:textColor="@color/welcome_heading" android:textSize="@dimen/_7ssp" tools:text="1500" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/unit_price_label" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_9ssp" />
+            <EditText android:id="@+id/unit_price_input" android:layout_width="match_parent" android:layout_height="@dimen/control_min_height" android:layout_marginTop="@dimen/_2sdp" android:background="@drawable/bg_welcome_feature_card" android:gravity="center_vertical|start" android:inputType="number" android:paddingStart="@dimen/_6sdp" android:paddingEnd="@dimen/_4sdp" android:textColor="@color/welcome_heading" android:textSize="@dimen/_12ssp" tools:text="1500" android:minHeight="@dimen/control_min_height" />
         </LinearLayout>
     </LinearLayout>
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:gravity="center_vertical" android:orientation="horizontal">
-        <TextView android:id="@+id/garment_time_value" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" tools:text="2 pcs · 3 Hours / Piece" />
-        <TextView android:id="@+id/garment_price_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/splash_teal" android:textSize="@dimen/_6ssp" android:textStyle="bold" tools:text="Rs. 3,000" />
+        <TextView android:id="@+id/garment_time_value" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_9ssp" tools:text="2 pcs · 3 Hours / Piece" />
+        <TextView android:id="@+id/garment_price_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/splash_teal" android:textSize="@dimen/_10ssp" android:textStyle="bold" tools:text="Rs. 3,000" />
     </LinearLayout>
 </LinearLayout>

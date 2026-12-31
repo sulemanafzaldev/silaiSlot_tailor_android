@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import com.bkuc.silaislottailor.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.util.Locale
 
 data class GarmentOption(
     val type: String,
@@ -68,11 +69,15 @@ class SelectGarmentViewModel(private val savedStateHandle: SavedStateHandle) : V
             selectedGarmentType = option.type
         )
         savedStateHandle[KEY_SELECTED_GARMENT] = option.type
+        savedStateHandle[KEY_CUSTOM_GARMENT_TYPES] = ArrayList(
+            mutableState.value.options.filter(GarmentOption::isCustom).map(GarmentOption::type)
+        )
         return AddCustomGarmentResult.ADDED
     }
 
     private fun createInitialState(): SelectGarmentState {
-        val savedTypes = savedStateHandle.get<ArrayList<String>>(ARG_SAVED_GARMENT_TYPES).orEmpty()
+        val savedTypes = savedStateHandle.get<ArrayList<String>>(ARG_SAVED_GARMENT_TYPES).orEmpty() +
+            savedStateHandle.get<ArrayList<String>>(KEY_CUSTOM_GARMENT_TYPES).orEmpty()
         val customTypes = savedTypes
             .map(String::trim)
             .filter(String::isNotBlank)
@@ -95,7 +100,7 @@ class SelectGarmentViewModel(private val savedStateHandle: SavedStateHandle) : V
     }
 
     private fun normalize(value: String): String = value
-        .uppercase()
+        .uppercase(Locale.ROOT)
         .replace(NON_ALPHANUMERIC, "_")
         .trim('_')
 
@@ -114,6 +119,7 @@ class SelectGarmentViewModel(private val savedStateHandle: SavedStateHandle) : V
         const val ARG_SAVED_GARMENT_TYPES = "select_garment_saved_types"
         const val ARG_INITIAL_GARMENT_TYPE = "select_garment_initial_type"
         private const val KEY_SELECTED_GARMENT = "select_garment_selected_type"
+        private const val KEY_CUSTOM_GARMENT_TYPES = "select_garment_custom_types"
         private const val MAX_CUSTOM_GARMENT_LENGTH = 40
         private val WHITESPACE = Regex("\\s+")
         private val NON_ALPHANUMERIC = Regex("[^A-Z0-9]+")

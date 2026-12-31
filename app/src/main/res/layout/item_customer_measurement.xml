@@ -44,7 +44,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textColor="@color/welcome_heading"
-                    android:textSize="@dimen/_6ssp"
+                    android:textSize="@dimen/_10ssp"
                     android:textStyle="bold"
                     tools:text="Shalwar Kameez" />
 
@@ -54,7 +54,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_1sdp"
                     android:textColor="@color/welcome_secondary_text"
-                    android:textSize="@dimen/_4ssp"
+                    android:textSize="@dimen/_10ssp"
                     tools:text="Last Updated: 12 Dec 2026" />
             </LinearLayout>
 
@@ -66,20 +66,20 @@
                 android:contentDescription="@string/edit_measurements"
                 android:padding="@dimen/_4sdp"
                 android:src="@drawable/ic_edit"
-                app:tint="@color/language_selected_border" />
+                app:tint="@color/language_selected_border" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/view_measurements_button"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_25sdp"
+            android:layout_height="@dimen/button_height"
             android:layout_marginTop="@dimen/_3sdp"
             android:fontFamily="@font/inter_variable"
             android:text="@string/view_measurements"
             android:textAllCaps="false"
             android:textColor="@color/splash_teal"
-            android:textSize="@dimen/_5ssp"
+            android:textSize="@dimen/_9ssp"
             app:backgroundTint="@color/feature_orders_background"
             app:cornerRadius="@dimen/_4sdp"
             app:icon="@drawable/ic_welcome_ruler"

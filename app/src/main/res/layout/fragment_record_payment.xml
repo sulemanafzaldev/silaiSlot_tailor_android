@@ -11,22 +11,22 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_39sdp"
+        android:layout_height="@dimen/_56sdp"
         android:background="@color/welcome_panel_background"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="@dimen/_7sdp"
-        android:paddingEnd="@dimen/_7sdp">
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding">
 
         <ImageButton
             android:id="@+id/back_button"
-            android:layout_width="@dimen/_26sdp"
-            android:layout_height="@dimen/_26sdp"
+            android:layout_width="@dimen/control_min_height"
+            android:layout_height="@dimen/control_min_height"
             android:background="@drawable/bg_language_back_button"
             android:contentDescription="@string/back_to_orders"
             android:padding="@dimen/_5sdp"
             android:src="@drawable/ic_language_back"
-            app:tint="@color/welcome_heading" />
+            app:tint="@color/welcome_heading" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
 
         <TextView
             android:layout_width="0dp"
@@ -35,7 +35,7 @@
             android:gravity="center"
             android:text="@string/record_payment_title"
             android:textColor="@color/welcome_heading"
-            android:textSize="@dimen/_8ssp"
+            android:textSize="@dimen/_14ssp"
             android:textStyle="bold" />
 
         <View
@@ -50,8 +50,8 @@
         android:layout_weight="1"
         android:clipToPadding="false"
         android:fillViewport="true"
-        android:paddingStart="@dimen/_7sdp"
-        android:paddingEnd="@dimen/_7sdp">
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -62,20 +62,20 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/spacing_8"
                 android:background="@drawable/bg_welcome_feature_card"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="@dimen/_7sdp">
+                android:padding="@dimen/spacing_12">
 
                 <TextView
                     android:id="@+id/customer_initials"
-                    android:layout_width="@dimen/_27sdp"
-                    android:layout_height="@dimen/_27sdp"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
                     android:background="@drawable/bg_customer_avatar_teal"
                     android:gravity="center"
                     android:textColor="@color/splash_teal"
-                    android:textSize="@dimen/_6ssp"
+                    android:textSize="@dimen/_10ssp"
                     android:textStyle="bold"
                     tools:text="AK" />
 
@@ -91,7 +91,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/welcome_heading"
-                        android:textSize="@dimen/_6ssp"
+                        android:textSize="@dimen/_10ssp"
                         android:textStyle="bold"
                         tools:text="Ahmed Khan" />
 
@@ -100,7 +100,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/welcome_secondary_text"
-                        android:textSize="@dimen/_5ssp"
+                        android:textSize="@dimen/_9ssp"
                         tools:text="0300-XXXXXXX" />
 
                     <TextView
@@ -110,7 +110,7 @@
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:textColor="@color/splash_teal"
-                        android:textSize="@dimen/_4ssp"
+                        android:textSize="@dimen/_9ssp"
                         tools:text="Order ORD-104 · 2 Shalwar Kameez" />
                 </LinearLayout>
             </LinearLayout>
@@ -118,10 +118,10 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/spacing_8"
                 android:background="@drawable/bg_dashboard_capacity"
                 android:orientation="vertical"
-                android:padding="@dimen/_8sdp">
+                android:padding="@dimen/spacing_12">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -138,13 +138,13 @@
                             android:layout_height="wrap_content"
                             android:text="@string/record_payment_total_amount"
                             android:textColor="@color/dashboard_capacity_progress"
-                            android:textSize="@dimen/_5ssp" />
+                            android:textSize="@dimen/_9ssp" />
                         <TextView
                             android:id="@+id/total_amount_value"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/white"
-                            android:textSize="@dimen/_7ssp"
+                            android:textSize="@dimen/_12ssp"
                             android:textStyle="bold"
                             tools:text="Rs. 2,800" />
                     </LinearLayout>
@@ -159,13 +159,13 @@
                             android:layout_height="wrap_content"
                             android:text="@string/record_payment_already_paid"
                             android:textColor="@color/dashboard_capacity_progress"
-                            android:textSize="@dimen/_5ssp" />
+                            android:textSize="@dimen/_9ssp" />
                         <TextView
                             android:id="@+id/already_paid_value"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/white"
-                            android:textSize="@dimen/_7ssp"
+                            android:textSize="@dimen/_12ssp"
                             android:textStyle="bold"
                             tools:text="Rs. 1,000" />
                     </LinearLayout>
@@ -188,14 +188,14 @@
                         android:layout_weight="1"
                         android:text="@string/record_payment_remaining_balance"
                         android:textColor="@color/dashboard_capacity_progress"
-                        android:textSize="@dimen/_5ssp"
+                        android:textSize="@dimen/_9ssp"
                         android:textStyle="bold" />
                     <TextView
                         android:id="@+id/outstanding_balance_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/white"
-                        android:textSize="@dimen/_10ssp"
+                        android:textSize="@dimen/_12ssp"
                         android:textStyle="bold"
                         tools:text="Rs. 1,800" />
                 </LinearLayout>
@@ -204,23 +204,23 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/spacing_8"
                 android:background="@drawable/bg_welcome_feature_card"
                 android:orientation="vertical"
-                android:padding="@dimen/_8sdp">
+                android:padding="@dimen/spacing_12">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/record_payment_enter_amount"
                     android:textColor="@color/welcome_heading"
-                    android:textSize="@dimen/_5ssp"
+                    android:textSize="@dimen/_9ssp"
                     android:textStyle="bold" />
 
                 <LinearLayout
                     android:id="@+id/payment_amount_container"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_36sdp"
+                    android:layout_height="@dimen/control_min_height"
                     android:layout_marginTop="@dimen/_3sdp"
                     android:background="@drawable/bg_setup_input"
                     android:gravity="center_vertical"
@@ -233,7 +233,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/order_currency_prefix"
                         android:textColor="@color/splash_teal"
-                        android:textSize="@dimen/_6ssp"
+                        android:textSize="@dimen/_10ssp"
                         android:textStyle="bold" />
                     <EditText
                         android:id="@+id/payment_amount_input"
@@ -250,7 +250,7 @@
                         android:singleLine="true"
                         android:textColor="@color/welcome_heading"
                         android:textColorHint="@color/welcome_secondary_text"
-                        android:textSize="@dimen/_7ssp" />
+                        android:textSize="@dimen/_12ssp" android:minHeight="@dimen/control_min_height" />
                 </LinearLayout>
                 <TextView
                     android:id="@+id/amount_error_text"
@@ -258,7 +258,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
                     android:textColor="@color/dashboard_payment_icon"
-                    android:textSize="@dimen/_4ssp"
+                    android:textSize="@dimen/_10ssp"
                     android:visibility="gone"
                     tools:text="Enter an amount greater than zero." />
 
@@ -270,7 +270,7 @@
                     <TextView
                         android:id="@+id/quick_amount_500"
                         android:layout_width="0dp"
-                        android:layout_height="@dimen/_22sdp"
+                        android:layout_height="@dimen/control_min_height"
                         android:layout_marginEnd="@dimen/_2sdp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_setup_input"
@@ -279,11 +279,11 @@
                         android:gravity="center"
                         android:text="@string/record_payment_quick_500"
                         android:textColor="@color/welcome_heading"
-                        android:textSize="@dimen/_4ssp" />
+                        android:textSize="@dimen/_9ssp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
                     <TextView
                         android:id="@+id/quick_amount_1000"
                         android:layout_width="0dp"
-                        android:layout_height="@dimen/_22sdp"
+                        android:layout_height="@dimen/control_min_height"
                         android:layout_marginHorizontal="@dimen/_2sdp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_setup_input"
@@ -292,11 +292,11 @@
                         android:gravity="center"
                         android:text="@string/record_payment_quick_1000"
                         android:textColor="@color/welcome_heading"
-                        android:textSize="@dimen/_4ssp" />
+                        android:textSize="@dimen/_9ssp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
                     <TextView
                         android:id="@+id/quick_amount_full"
                         android:layout_width="0dp"
-                        android:layout_height="@dimen/_22sdp"
+                        android:layout_height="@dimen/control_min_height"
                         android:layout_marginStart="@dimen/_2sdp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_setup_input"
@@ -305,18 +305,18 @@
                         android:gravity="center"
                         android:text="@string/record_payment_full_payment"
                         android:textColor="@color/splash_teal"
-                        android:textSize="@dimen/_4ssp"
-                        android:textStyle="bold" />
+                        android:textSize="@dimen/_9ssp"
+                        android:textStyle="bold" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
                 </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/spacing_8"
                 android:background="@drawable/bg_welcome_feature_card"
                 android:orientation="vertical"
-                android:padding="@dimen/_8sdp">
+                android:padding="@dimen/spacing_12">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -328,14 +328,14 @@
                         android:layout_weight="1"
                         android:text="@string/payment_method_label"
                         android:textColor="@color/welcome_heading"
-                        android:textSize="@dimen/_5ssp"
+                        android:textSize="@dimen/_9ssp"
                         android:textStyle="bold" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/record_payment_manual_record"
                         android:textColor="@color/welcome_secondary_text"
-                        android:textSize="@dimen/_4ssp" />
+                        android:textSize="@dimen/_10ssp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -346,7 +346,7 @@
                     <LinearLayout
                         android:id="@+id/cash_method_option"
                         android:layout_width="0dp"
-                        android:layout_height="@dimen/_31sdp"
+                        android:layout_height="@dimen/control_min_height"
                         android:layout_marginEnd="@dimen/_2sdp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_setup_input"
@@ -355,14 +355,14 @@
                         android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingHorizontal="@dimen/_5sdp">
+                        android:paddingHorizontal="@dimen/_5sdp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height">
                         <ImageView android:layout_width="@dimen/_13sdp" android:layout_height="@dimen/_13sdp" android:contentDescription="@null" android:src="@drawable/ic_welcome_payment" app:tint="@color/splash_teal" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_4sdp" android:text="@string/payment_method_cash" android:textColor="@color/welcome_heading" android:textSize="@dimen/_5ssp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_4sdp" android:text="@string/payment_method_cash" android:textColor="@color/welcome_heading" android:textSize="@dimen/_9ssp" />
                     </LinearLayout>
                     <LinearLayout
                         android:id="@+id/jazzcash_method_option"
                         android:layout_width="0dp"
-                        android:layout_height="@dimen/_31sdp"
+                        android:layout_height="@dimen/control_min_height"
                         android:layout_marginStart="@dimen/_2sdp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_setup_input"
@@ -371,9 +371,9 @@
                         android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingHorizontal="@dimen/_5sdp">
+                        android:paddingHorizontal="@dimen/_5sdp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height">
                         <ImageView android:layout_width="@dimen/_13sdp" android:layout_height="@dimen/_13sdp" android:contentDescription="@null" android:src="@drawable/ic_shop_phone" app:tint="@color/splash_teal" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_4sdp" android:text="@string/payment_method_jazzcash" android:textColor="@color/welcome_heading" android:textSize="@dimen/_5ssp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_4sdp" android:text="@string/payment_method_jazzcash" android:textColor="@color/welcome_heading" android:textSize="@dimen/_9ssp" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -385,7 +385,7 @@
                     <LinearLayout
                         android:id="@+id/easypaisa_method_option"
                         android:layout_width="0dp"
-                        android:layout_height="@dimen/_31sdp"
+                        android:layout_height="@dimen/control_min_height"
                         android:layout_marginEnd="@dimen/_2sdp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_setup_input"
@@ -394,14 +394,14 @@
                         android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingHorizontal="@dimen/_5sdp">
+                        android:paddingHorizontal="@dimen/_5sdp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height">
                         <ImageView android:layout_width="@dimen/_13sdp" android:layout_height="@dimen/_13sdp" android:contentDescription="@null" android:src="@drawable/ic_shop_phone" app:tint="@color/splash_teal" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_4sdp" android:text="@string/payment_method_easypaisa" android:textColor="@color/welcome_heading" android:textSize="@dimen/_5ssp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_4sdp" android:text="@string/payment_method_easypaisa" android:textColor="@color/welcome_heading" android:textSize="@dimen/_9ssp" />
                     </LinearLayout>
                     <LinearLayout
                         android:id="@+id/bank_method_option"
                         android:layout_width="0dp"
-                        android:layout_height="@dimen/_31sdp"
+                        android:layout_height="@dimen/control_min_height"
                         android:layout_marginStart="@dimen/_2sdp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_setup_input"
@@ -410,9 +410,9 @@
                         android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingHorizontal="@dimen/_5sdp">
+                        android:paddingHorizontal="@dimen/_5sdp" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height">
                         <ImageView android:layout_width="@dimen/_13sdp" android:layout_height="@dimen/_13sdp" android:contentDescription="@null" android:src="@drawable/ic_payment_bank" app:tint="@color/splash_teal" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_4sdp" android:text="@string/payment_method_bank" android:textColor="@color/welcome_heading" android:textSize="@dimen/_5ssp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_4sdp" android:text="@string/payment_method_bank" android:textColor="@color/welcome_heading" android:textSize="@dimen/_9ssp" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
@@ -420,51 +420,51 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/spacing_8"
                 android:background="@drawable/bg_language_illustration"
                 android:orientation="vertical"
-                android:padding="@dimen/_8sdp">
+                android:padding="@dimen/spacing_12">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/record_payment_updated_balance"
                     android:textColor="@color/splash_teal"
-                    android:textSize="@dimen/_6ssp"
+                    android:textSize="@dimen/_10ssp"
                     android:textStyle="bold" />
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:gravity="center_vertical" android:orientation="horizontal">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/record_payment_previous_balance" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
-                    <TextView android:id="@+id/preview_previous_balance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_5ssp" tools:text="Rs. 1,800" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/record_payment_previous_balance" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_9ssp" />
+                    <TextView android:id="@+id/preview_previous_balance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_9ssp" tools:text="Rs. 1,800" />
                 </LinearLayout>
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:gravity="center_vertical" android:orientation="horizontal">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/record_payment_received_amount" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
-                    <TextView android:id="@+id/preview_received_amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_5ssp" tools:text="Rs. 800" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/record_payment_received_amount" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_9ssp" />
+                    <TextView android:id="@+id/preview_received_amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/welcome_heading" android:textSize="@dimen/_9ssp" tools:text="Rs. 800" />
                 </LinearLayout>
                 <View android:layout_width="match_parent" android:layout_height="@dimen/_1sdp" android:layout_marginVertical="@dimen/_3sdp" android:background="@color/welcome_border" />
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/record_payment_remaining_balance" android:textColor="@color/splash_teal" android:textSize="@dimen/_5ssp" android:textStyle="bold" />
-                    <TextView android:id="@+id/preview_remaining_balance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/splash_teal" android:textSize="@dimen/_8ssp" android:textStyle="bold" tools:text="Rs. 1,000" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/record_payment_remaining_balance" android:textColor="@color/splash_teal" android:textSize="@dimen/_9ssp" android:textStyle="bold" />
+                    <TextView android:id="@+id/preview_remaining_balance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/splash_teal" android:textSize="@dimen/_12ssp" android:textStyle="bold" tools:text="Rs. 1,000" />
                 </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/spacing_8"
                 android:background="@drawable/bg_welcome_feature_card"
                 android:orientation="vertical"
-                android:padding="@dimen/_8sdp">
+                android:padding="@dimen/spacing_12">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/record_payment_additional_info"
                     android:textColor="@color/welcome_heading"
-                    android:textSize="@dimen/_6ssp"
+                    android:textSize="@dimen/_10ssp"
                     android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:text="@string/record_payment_date" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:text="@string/record_payment_date" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_9ssp" />
                 <TextView
                     android:id="@+id/payment_date_button"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_27sdp"
+                    android:layout_height="@dimen/control_min_height"
                     android:layout_marginTop="@dimen/_2sdp"
                     android:background="@drawable/bg_setup_input"
                     android:clickable="true"
@@ -472,13 +472,13 @@
                     android:gravity="center_vertical"
                     android:paddingHorizontal="@dimen/_6sdp"
                     android:textColor="@color/welcome_heading"
-                    android:textSize="@dimen/_5ssp"
-                    tools:text="12/27/2026" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:text="@string/record_payment_reference" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
+                    android:textSize="@dimen/_9ssp"
+                    tools:text="12/27/2026" android:minHeight="@dimen/control_min_height" android:minWidth="@dimen/control_min_height" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:text="@string/record_payment_reference" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_9ssp" />
                 <EditText
                     android:id="@+id/transaction_reference_input"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_29sdp"
+                    android:layout_height="@dimen/control_min_height"
                     android:layout_marginTop="@dimen/_2sdp"
                     android:background="@drawable/bg_setup_input"
                     android:fontFamily="@font/inter_variable"
@@ -488,8 +488,8 @@
                     android:paddingHorizontal="@dimen/_6sdp"
                     android:textColor="@color/welcome_heading"
                     android:textColorHint="@color/welcome_secondary_text"
-                    android:textSize="@dimen/_5ssp" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:text="@string/record_payment_notes" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_5ssp" />
+                    android:textSize="@dimen/_9ssp" android:minHeight="@dimen/control_min_height" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:text="@string/record_payment_notes" android:textColor="@color/welcome_secondary_text" android:textSize="@dimen/_9ssp" />
                 <EditText
                     android:id="@+id/payment_note_input"
                     android:layout_width="match_parent"
@@ -505,7 +505,7 @@
                     android:padding="@dimen/_6sdp"
                     android:textColor="@color/welcome_heading"
                     android:textColorHint="@color/welcome_secondary_text"
-                    android:textSize="@dimen/_5ssp" />
+                    android:textSize="@dimen/_9ssp" android:minHeight="@dimen/control_min_height" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
@@ -518,20 +518,20 @@
         android:paddingHorizontal="@dimen/_7sdp"
         android:paddingTop="@dimen/_4sdp"
         android:paddingBottom="@dimen/_5sdp">
-        <com.google.android.material.button.MaterialButton
+        <com.google.android.material.button.MaterialButton style="@style/Widget.SilaiSlot.PrimaryButton"
             android:id="@+id/save_payment_button"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_33sdp"
+            android:layout_height="@dimen/button_height"
             android:fontFamily="@font/inter_variable"
             android:text="@string/record_payment_save"
             android:textAllCaps="false"
             android:textColor="@color/white"
-            android:textSize="@dimen/_5ssp"
+            android:textSize="@dimen/_9ssp"
             android:textStyle="bold"
             app:backgroundTint="@color/splash_teal"
             app:cornerRadius="@dimen/_7sdp"
             app:icon="@drawable/ic_welcome_payment"
             app:iconGravity="textStart"
-            app:iconTint="@color/white" />
+            app:iconTint="@color/white" android:minHeight="@dimen/control_min_height" />
     </LinearLayout>
 </LinearLayout>
