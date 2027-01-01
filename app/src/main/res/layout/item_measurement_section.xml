@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_8"
+    app:cardBackgroundColor="@color/welcome_card_background"
+    app:cardCornerRadius="@dimen/_12sdp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/welcome_border"
+    app:strokeWidth="@dimen/divider_thickness">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/section_header"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/control_min_height"
+            android:background="@drawable/bg_measurement_section_header"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/spacing_8"
+            android:paddingEnd="@dimen/spacing_8">
+
+            <ImageView
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_measurement_save"
+                app:tint="@color/splash_teal" />
+
+            <TextView
+                android:id="@+id/section_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_4"
+                android:layout_weight="1"
+                android:textColor="@color/splash_teal"
+                android:textSize="@dimen/_12ssp"
+                android:textStyle="bold"
+                tools:text="Kameez Measurements" />
+
+            <ImageView
+                android:id="@+id/section_chevron"
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_measurement_chevron"
+                app:tint="@color/splash_teal" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/section_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_8">
+
+            <ImageView
+                android:id="@+id/measurement_diagram"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_104sdp"
+                android:background="@drawable/bg_measurement_diagram"
+                android:contentDescription="@string/measurement_guide_description"
+                android:padding="@dimen/spacing_8"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/measurement_diagram_legend"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_4"
+                android:gravity="center"
+                android:text="@string/measurement_guide_legend"
+                android:textColor="@color/welcome_secondary_text"
+                android:textSize="@dimen/_9ssp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/measurement_field_grid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_4"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

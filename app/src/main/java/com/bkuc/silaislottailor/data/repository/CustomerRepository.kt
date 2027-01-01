@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -162,6 +163,72 @@ class CustomerRepository(context: Context) {
         }
         LocalMeasurementStore.save(appContext, customerId, normalized)
     }
+
+    suspend fun saveGarmentMeasurements(
+        customerId: String,
+        garmentType: String,
+        measurementUnit: String,
+        values: Map<String, String>,
+        preferences: Map<String, String>,
+        fitNotes: String
+    ) {
+        LegacySharedPreferencesMigration.migrate(appContext, database)
+        val capturedAt = SimpleDateFormat(ISO_DATE_PATTERN, Locale.ROOT).format(Date())
+        val legacyValues = CustomerMeasurements(
+            chest = values.firstValue("kameez_chest", "shirt_chest", "chest"),
+            waist = values.firstValue("kameez_waist", "pant_waist", "trouser_waist", "waist"),
+            hip = values.firstValue("kameez_hip", "pant_hip", "trouser_hip", "hip"),
+            shoulder = values.firstValue("kameez_shoulder", "shirt_shoulder", "shoulder"),
+            sleeve = values.firstValue("kameez_sleeve", "shirt_sleeve", "sleeve"),
+            length = values.firstValue("kameez_length", "shirt_length", "kurta_length", "length"),
+            updatedAt = capturedAt
+        )
+        val snapshot = JSONObject()
+            .put("schemaVersion", 1)
+            .put("values", JSONObject(values))
+            .put("preferences", JSONObject(preferences))
+            .put("specialInstructions", fitNotes)
+            .put("chest", legacyValues.chest)
+            .put("waist", legacyValues.waist)
+            .put("hip", legacyValues.hip)
+            .put("shoulder", legacyValues.shoulder)
+            .put("sleeve", legacyValues.sleeve)
+            .put("length", legacyValues.length)
+            .put("updatedAt", capturedAt)
+            .toString()
+
+        database.withTransaction {
+            requireNotNull(dao.getCustomer(customerId)) { "Customer no longer exists" }
+            dao.insertMeasurements(
+                listOf(
+                    MeasurementEntity(
+                        id = UUID.randomUUID().toString(),
+                        customerId = customerId,
+                        legacyCustomerId = customerId,
+                        garmentType = garmentType,
+                        measurementUnit = measurementUnit,
+                        measurementsJson = snapshot,
+                        fitNotes = fitNotes,
+                        capturedAt = capturedAt
+                    )
+                )
+            )
+        }
+        val reusableValues = listOf(
+            legacyValues.chest,
+            legacyValues.waist,
+            legacyValues.hip,
+            legacyValues.shoulder,
+            legacyValues.sleeve,
+            legacyValues.length
+        )
+        if (reusableValues.all { it.toDoubleOrNull()?.let { value -> value > 0.0 } == true }) {
+            LocalMeasurementStore.save(appContext, customerId, legacyValues)
+        }
+    }
+
+    private fun Map<String, String>.firstValue(vararg keys: String): String =
+        keys.firstNotNullOfOrNull { key -> get(key)?.takeIf(String::isNotBlank) }.orEmpty()
 
     private fun normalizeDetails(details: NewCustomerDetails): NormalizedCustomerDetails {
         val name = details.name.trim().take(MAX_NAME_LENGTH)

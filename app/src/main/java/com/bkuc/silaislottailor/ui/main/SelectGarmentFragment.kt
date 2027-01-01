@@ -48,7 +48,11 @@ class SelectGarmentFragment : Fragment() {
             if (selectedType.isNullOrBlank()) {
                 Toast.makeText(requireContext(), R.string.garment_option_required, Toast.LENGTH_SHORT).show()
             } else {
-                (activity as? MainActivity)?.completeGarmentSelection(selectedType)
+                val isEditing = requireArguments()
+                    .getString(SelectGarmentViewModel.ARG_INITIAL_GARMENT_TYPE)
+                    .orEmpty()
+                    .isNotBlank()
+                (activity as? MainActivity)?.completeGarmentSelection(selectedType, isEditing)
             }
         }
 
@@ -154,6 +158,7 @@ class SelectGarmentFragment : Fragment() {
     companion object {
         const val RESULT_KEY = "select_garment_result"
         const val RESULT_SELECTED_TYPE = "select_garment_result_type"
+        const val RESULT_IS_EDITING = "select_garment_result_is_editing"
         private const val COLUMN_COUNT = 2
         private const val MAX_CUSTOM_GARMENT_LENGTH = 40
 

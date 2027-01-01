@@ -75,7 +75,15 @@ class CustomerProfileFragment : Fragment() {
             viewLifecycleOwner
         ) { _, result ->
             val garmentType = result.getString(SelectGarmentFragment.RESULT_SELECTED_TYPE).orEmpty()
-            if (garmentType.isNotBlank()) showMeasurementsDialog(garmentType)
+            val customer = (viewModel.state.value as? CustomerProfileState.Ready)
+                ?.profile?.customer
+            if (garmentType.isNotBlank() && customer != null) {
+                (activity as? MainActivity)?.showMeasurementEntry(
+                    customer.id,
+                    garmentType,
+                    result.getBoolean(SelectGarmentFragment.RESULT_IS_EDITING)
+                )
+            }
         }
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -401,17 +409,83 @@ class CustomerProfileFragment : Fragment() {
     private fun showMeasurementDetails(measurement: MeasurementEntity) {
         val json = runCatching { JSONObject(measurement.measurementsJson) }.getOrNull() ?: return
         val unit = measurement.measurementUnit.ifBlank { measurementUnit() }
-        val lines = listOf(
-            R.string.chest_measurement to "chest",
-            R.string.waist_measurement to "waist",
-            R.string.hip_measurement to "hip",
-            R.string.shoulder_measurement to "shoulder",
-            R.string.sleeve_measurement to "sleeve",
-            R.string.length_measurement to "length"
-        ).map { (label, key) -> "${getString(label)}: ${json.optString(key)} $unit" }
+        val values = json.optJSONObject("values") ?: json
+        val detailedKeys = listOf(
+            "kameez_length" to R.string.length_measurement,
+            "kameez_shoulder" to R.string.shoulder_measurement,
+            "kameez_chest" to R.string.chest_measurement,
+            "kameez_waist" to R.string.waist_measurement,
+            "kameez_hip" to R.string.hip_measurement,
+            "kameez_sleeve" to R.string.sleeve_measurement,
+            "kameez_neck" to R.string.neck_measurement,
+            "kameez_cuff" to R.string.cuff_measurement,
+            "kameez_armhole" to R.string.armhole_measurement,
+            "kameez_width" to R.string.measurement_width_label,
+            "shalwar_length" to R.string.length_measurement,
+            "shalwar_waist" to R.string.waist_measurement,
+            "shalwar_hip" to R.string.hip_measurement,
+            "shalwar_pauncha" to R.string.measurement_pauncha_label,
+            "shalwar_thigh" to R.string.measurement_thigh_label,
+            "shalwar_rise" to R.string.measurement_rise_label,
+            "shirt_length" to R.string.length_measurement,
+            "shirt_shoulder" to R.string.shoulder_measurement,
+            "shirt_chest" to R.string.chest_measurement,
+            "shirt_waist" to R.string.waist_measurement,
+            "shirt_sleeve" to R.string.sleeve_measurement,
+            "shirt_cuff" to R.string.cuff_measurement,
+            "shirt_neck" to R.string.neck_measurement,
+            "shirt_armhole" to R.string.armhole_measurement,
+            "pant_length" to R.string.length_measurement,
+            "pant_waist" to R.string.waist_measurement,
+            "pant_hip" to R.string.hip_measurement,
+            "pant_thigh" to R.string.measurement_thigh_label,
+            "pant_rise" to R.string.measurement_rise_label,
+            "pant_knee" to R.string.measurement_knee_label,
+            "pant_bottom" to R.string.measurement_bottom_label,
+            "trouser_length" to R.string.length_measurement,
+            "trouser_waist" to R.string.waist_measurement,
+            "trouser_hip" to R.string.hip_measurement,
+            "trouser_thigh" to R.string.measurement_thigh_label,
+            "trouser_rise" to R.string.measurement_rise_label,
+            "trouser_knee" to R.string.measurement_knee_label,
+            "trouser_bottom" to R.string.measurement_bottom_label,
+            "neck" to R.string.neck_measurement,
+            "cuff" to R.string.cuff_measurement,
+            "armhole" to R.string.armhole_measurement,
+            "width" to R.string.measurement_width_label,
+            "pauncha" to R.string.measurement_pauncha_label,
+            "thigh" to R.string.measurement_thigh_label,
+            "rise" to R.string.measurement_rise_label,
+            "knee" to R.string.measurement_knee_label,
+            "bottom" to R.string.measurement_bottom_label,
+            "length" to R.string.length_measurement,
+            "shoulder" to R.string.shoulder_measurement,
+            "chest" to R.string.chest_measurement,
+            "waist" to R.string.waist_measurement,
+            "hip" to R.string.hip_measurement,
+            "sleeve" to R.string.sleeve_measurement
+        )
+        val lines = detailedKeys.mapNotNull { (key, label) ->
+            values.optString(key).takeIf(String::isNotBlank)?.let { value ->
+                getString(R.string.review_measurement_line, getString(label), "$value $unit")
+            }
+        }
+        val preferenceLabels = mapOf(
+            "collar" to R.string.measurement_collar_style,
+            "sleeveStyle" to R.string.measurement_sleeve_style,
+            "fitting" to R.string.measurement_fitting,
+            "pocket" to R.string.measurement_pocket_options
+        )
+        val preferences = json.optJSONObject("preferences")
+        val preferenceLines = preferenceLabels.mapNotNull { (key, label) ->
+            preferences?.optString(key)?.takeIf(String::isNotBlank)?.let { value ->
+                getString(R.string.measurement_detail_line, getString(label), value)
+            }
+        }
+        val notes = json.optString("specialInstructions").ifBlank { measurement.fitNotes }
         MaterialAlertDialogBuilder(requireContext())
             .setTitle(getString(R.string.customer_measurement_view_title, garmentLabel(measurement.garmentType)))
-            .setMessage((lines + measurement.fitNotes.takeIf(String::isNotBlank)).filterNotNull().joinToString("\n"))
+            .setMessage((lines + preferenceLines + notes.takeIf(String::isNotBlank)).joinToString("\n"))
             .setPositiveButton(R.string.cancel, null)
             .show()
     }
